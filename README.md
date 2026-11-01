@@ -1,7 +1,7 @@
 # 回留 / RESET
 
 <!-- project-badges:start -->
-[![Version](https://img.shields.io/github/v/tag/AureliusWu/RESET?sort=semver&style=flat-square&label=version)](https://github.com/AureliusWu/RESET/tags) [![Build](https://github.com/AureliusWu/RESET/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/AureliusWu/RESET/actions/workflows/build.yml) [![Last commit](https://img.shields.io/github/last-commit/AureliusWu/RESET?style=flat-square)](https://github.com/AureliusWu/RESET/commits/main) [![License](https://img.shields.io/github/license/AureliusWu/RESET?style=flat-square)](LICENSE)
+[![Version](https://img.shields.io/github/v/tag/AureliusWu/RESET?sort=semver&style=flat-square&label=version)](https://github.com/AureliusWu/RESET/tags) [![Build](https://github.com/AureliusWu/RESET/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/AureliusWu/RESET/actions/workflows/build.yml) [![Last commit](https://img.shields.io/github/last-commit/AureliusWu/RESET?style=flat-square)](https://github.com/AureliusWu/RESET/commits/main) [![License](https://img.shields.io/github/license/AureliusWu/RESET?style=flat-square)](LICENSE.md)
 <!-- project-badges:end -->
 
 当前正式版：`1.3.1`，故事版本 `reset-v1.3.1`。Web/PWA + Windows x64。
