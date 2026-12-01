@@ -15,6 +15,31 @@ test('a waiting update asks players to save and close clients without replacing 
   const h=harness({serviceWorker:{register:async()=>owner,addEventListener(){}}});await h.register();assert.match(h.status.textContent,/可离线游玩/);
   owner.waiting={addEventListener(){}};listeners.get('updatefound')();assert.match(h.status.textContent,/先保存进度/);assert.match(h.status.textContent,/关闭所有游戏窗口/);
 });
+test('a failed background worker shows an actionable status and a later install can recover',async()=>{
+  const owner=Object.assign(new EventTarget(),{
+    active:null,waiting:null,installing:Object.assign(new EventTarget(),{state:'installing'})
+  });
+  const h=harness({serviceWorker:{register:async()=>owner,addEventListener(){}}});
+  await h.register();
+  assert.match(h.status.textContent,/正在下载/);
+  const failed=owner.installing;
+  owner.installing=null;
+  failed.state='redundant';
+  failed.dispatchEvent(new Event('statechange'));
+  await Promise.resolve();
+  assert.match(h.status.textContent,/未能下载/);
+
+  const retry=Object.assign(new EventTarget(),{state:'installing'});
+  owner.installing=retry;
+  owner.dispatchEvent(new Event('updatefound'));
+  assert.match(h.status.textContent,/正在下载/);
+  owner.installing=null;
+  owner.active=retry;
+  retry.state='activated';
+  retry.dispatchEvent(new Event('statechange'));
+  await Promise.resolve();
+  assert.match(h.status.textContent,/可离线游玩/);
+});
 test('mobile installation metadata includes valid 192px and 512px PNG icons and safe-area viewport',()=>{
   const manifest=JSON.parse(readFileSync(resolve(dist,'manifest.webmanifest')));
   for(const size of [192,512]){

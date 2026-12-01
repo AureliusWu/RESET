@@ -85,8 +85,27 @@ export async function registerGamePwa({archive}={}) {
   if(!('serviceWorker' in navigator)){if(status)status.textContent='当前环境不支持离线缓存，可继续在线游玩。';return;}
   try{
     const owner=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
-    const show=()=>{if(!status)return;if(owner.waiting&&owner.active)status.textContent='新版本已下载。请先保存进度，关闭所有游戏窗口后重新打开以更新。';else status.textContent=owner.active?.state==='activated'?'已下载，可离线游玩':'正在下载离线资源';};
-    const observe=()=>{const worker=owner.installing??owner.waiting??owner.active;worker?.addEventListener('statechange',()=>queueMicrotask(show));show();};
+    let installFailed=false;
+    const watched=new WeakSet();
+    const show=()=>{
+      if(!status)return;
+      if(owner.waiting&&owner.active)status.textContent='新版本已下载。请先保存进度，关闭所有游戏窗口后重新打开以更新。';
+      else if(owner.active?.state==='activated')status.textContent='已下载，可离线游玩';
+      else if(installFailed)status.textContent='离线资源未能下载，请检查网络后重新打开。已有存档保留。';
+      else status.textContent='正在下载离线资源';
+    };
+    const observe=()=>{
+      const worker=owner.installing??owner.waiting??owner.active;
+      if(worker&&!watched.has(worker)){
+        watched.add(worker);
+        installFailed=worker.state==='redundant';
+        worker.addEventListener('statechange',()=>queueMicrotask(()=>{
+          if(worker.state==='redundant'&&!owner.installing&&!owner.waiting)installFailed=true;
+          show();
+        }));
+      }
+      show();
+    };
     owner.addEventListener('updatefound',observe);navigator.serviceWorker.addEventListener('controllerchange',show);observe();
     addEventListener('pagehide',()=>{owner.removeEventListener('updatefound',observe);navigator.serviceWorker.removeEventListener('controllerchange',show);},{once:true});
   }catch{if(status)status.textContent='离线资源未能下载，请检查网络后重新打开。已有存档保留。';}
