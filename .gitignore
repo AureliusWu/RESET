@@ -1,6 +1,8 @@
 dist/
 _engine/
 node_modules/
+/launcher/bin/
+/launcher/obj/
 .DS_Store
 game/.project.build.json
 game/assets/generated/
