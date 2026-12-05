@@ -27,9 +27,12 @@
 
 `15c101e0d2b2c1e40dbc36d7a0c1a246d102b52c`
 
-需要 Node.js 22+，并将锁定引擎放在同级目录或设置 `VN_ENGINE_PATH`。
+需要 Node.js 22+。将引擎仓库检出到上述提交后放在同级的 `VN-Engine-v2/`，或把 `VN_ENGINE_PATH` 指向该检出目录。在引擎目录执行 `npm ci`。运行浏览器回归前，也在引擎目录执行 `npx playwright install chromium`。
+
+回到本仓库根目录执行下列命令。根目录锁文件对应本作品脚本，构建依赖由引擎自身的锁文件管理。
 
 ```bash
+npm ci --ignore-scripts
 npm run build
 npm run check:stable
 npm run test:release
@@ -37,6 +40,8 @@ npm run test:routes
 npm run test:browser
 npm run test:players
 ```
+
+完整候选验证见 [Build 回留](.github/workflows/build.yml)。
 
 ## AI / 维护者入口
 
@@ -47,7 +52,7 @@ npm run test:players
 - 角色视觉验收事实源：`game/assets/4k/visual-acceptance.json`。
 - 引擎锁定：`ENGINE.lock.json` 与上方精确提交。
 - 跨仓制作：`docs/production/VN-WORKFLOW-R1.md`、`.vn/workflow.json`。
-- 当前发行、热修与机器证据：GitHub Release、`CHANGELOG_v1.3.1.md`、`docs/NPC_RUNTIME_HOTFIX_v1.3.1.md`。
+- [版本变更](CHANGELOG.md)、`CHANGELOG_v1.3.1.md` 和 `docs/NPC_RUNTIME_HOTFIX_v1.3.1.md` 收录当前发行、热修和验收记录。
 
 严格保持 `TECH_READY != ART_READY`：构建、尺寸、哈希或截图通过不能单独授予视觉验收 PASS。不要移动历史稳定 tag / Release，不要替换已授权角色美术，也不要把浏览器模拟写成实体设备实测。
 
