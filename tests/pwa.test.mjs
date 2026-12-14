@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {mkdir, mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {verifyReleaseInventory} from '../scripts/release-inventory.mjs';
 import {resolve} from 'node:path';
 import {runInNewContext} from 'node:vm';
 const dist=resolve(process.env.RESET_DIST||'dist');
@@ -47,4 +51,28 @@ test('mobile installation metadata includes valid 192px and 512px PNG icons and 
     const bytes=readFileSync(resolve(dist,icon.src));assert.equal(bytes.subarray(1,4).toString(),'PNG');assert.equal(bytes.readUInt32BE(16),size);assert.equal(bytes.readUInt32BE(20),size);
   }
   assert.equal(manifest.display,'standalone');assert.equal(manifest.scope,'./');assert.match(readFileSync(resolve(dist,'index.html'),'utf8'),/viewport-fit=cover/);
+});
+
+test('only listed, complete and byte-identical PWA files can be packaged', async (t) => {
+  const root = await mkdtemp(resolve(tmpdir(), 'reset-inventory-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(resolve(root, 'assets'));
+  const name = 'assets/测试.txt';
+  const target = resolve(root, name);
+  const bytes = Buffer.from('ok');
+  const record = { name, size: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
+  const verify = (files = [record]) => verifyReleaseInventory(root, files);
+  await writeFile(resolve(root, 'build-manifest.json'), '{}');
+  await writeFile(target, bytes);
+  assert.deepEqual(await verify(), new Set([name]));
+  await assert.rejects(verify([record, record]), /Duplicate release entry: assets\/测试\.txt/);
+  await assert.rejects(verify([{ ...record, size: 1 }]), /size or SHA-256 mismatch/);
+  await writeFile(target, 'no');
+  await assert.rejects(verify(), /size or SHA-256 mismatch/);
+  await writeFile(target, bytes);
+  await writeFile(resolve(root, 'debug.txt'), 'old output');
+  await assert.rejects(verify(), /Unlisted release file: debug\.txt/);
+  await rm(resolve(root, 'debug.txt'));
+  await rm(target);
+  await assert.rejects(verify(), /Missing release file: assets\/测试\.txt/);
 });
