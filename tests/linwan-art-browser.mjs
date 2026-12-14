@@ -17,12 +17,36 @@ export async function verifyLinwanArt({page,project,fixtures,loadFixture,control
   const request = request => { if(/linwan/.test(request.url()))requested.push(request.url()); };
   page.on('requestfailed',failed);page.on('response',response);page.on('request',request);
   const portrait=page.locator('.vn-portrait');
-  const ready=async(expression,visible=true)=>{
-    await page.waitForFunction(({id,path})=>{
-      const im=document.querySelector('.vn-portrait');
-      return im?.dataset.asset===id&&im.complete&&im.naturalWidth===1080&&im.naturalHeight===1920&&new URL(im.currentSrc).pathname.endsWith('/'+path);
-    },{id:`linwan/${expression}`,path:src(expression)});
-    assert.equal(await portrait.isVisible(),visible);
+  const ready=async(expression,witness)=>{
+    const cg=witness?.cg ?? null;
+    const cgPath=cg ? project.assets.find(asset=>asset.id===cg)?.src : null;
+    if(cg)assert.ok(cgPath,`Missing production path for story CG ${cg}`);
+    const frame=witness ? `${witness.sceneId}/${witness.lineId}` : 'live portrait';
+    const state=await page.waitForFunction(({id,path,cg,cgPath,witness})=>{
+      const host=document.querySelector('.vn-engine');
+      if(witness&&(host?.dataset.scene!==witness.sceneId||host?.dataset.line!==witness.lineId))return false;
+      const im=host?.querySelector('.vn-portrait');
+      const decoded=(image,asset,source,width)=>image?.dataset.asset===asset&&image.complete&&
+        image.naturalWidth===width&&image.currentSrc&&new URL(image.currentSrc).pathname.endsWith('/'+source);
+      if(!decoded(im,id,path,1080)||im.naturalHeight!==1920)return false;
+      const layer=cg ? host.querySelector('.vn-cg') : null;
+      // The renderer decodes the portrait and CG independently. The CG layer
+      // activates the CSS that hides the sprite, so sample both after decoding.
+      if(cg&&!decoded(layer,cg,cgPath,1920))return false;
+      const visible=node=>{
+        const box=node.getBoundingClientRect();
+        return box.width>0&&box.height>0&&getComputedStyle(node).visibility==='visible';
+      };
+      return {portraitVisible:visible(im),cgVisible:layer ? visible(layer) : null};
+    },{id:`linwan/${expression}`,path:src(expression),cg,cgPath,
+      witness:witness ? {sceneId:witness.sceneId,lineId:witness.lineId} : null},{timeout:15000})
+      .catch(cause=>{throw new Error(`No decoded Lin Wan ${expression} and expected CG ${cg??'(none)'} at ${frame}`,{cause});});
+    try {
+      const {portraitVisible,cgVisible}=await state.jsonValue();
+      if(cg)assert.equal(cgVisible,true,`Story CG ${cg} is not visible at ${frame}`);
+      assert.equal(portraitVisible,!cg,cg ? `Duplicate Lin Wan sprite over ${cg} at ${frame}` :
+        `Lin Wan ${expression} is not visible at ${frame}`);
+    } finally { await state.dispose(); }
   };
   const advanceUntil=async(predicate,label,max=250)=>{
     for(let count=0;count<max;count++){
@@ -61,11 +85,7 @@ export async function verifyLinwanArt({page,project,fixtures,loadFixture,control
     for(const expression of formal) {
       assert.ok(frameSaves[`linwan/${expression}`],`missing real story frame for ${expression}`);
       const witness=frameSaves[`linwan/${expression}`];
-      await loadFixture(witness.save);await ready(expression,!witness.cg);
-      if(witness.cg) {
-        await page.waitForFunction(id=>{const image=document.querySelector('.vn-cg');return image?.dataset.asset===id&&image.complete&&image.naturalWidth===1920;},witness.cg);
-        assert.equal(await page.locator('.vn-cg').isVisible(),true,'CG-only expression must keep the story CG visible without a duplicate sprite');
-      }
+      await loadFixture(witness.save);await ready(expression,witness);
       await page.screenshot({path:out+`/linwan-${expression}.png`,fullPage:true,animations:'disabled'});
     }
     await writeFile(out+'/linwan-story-frames.json',JSON.stringify(Object.fromEntries(Object.entries(frameSaves).map(([id,{save,...frame}])=>[id,{...frame,portraitVisible:!frame.cg} ])),null,2)+'\n');
