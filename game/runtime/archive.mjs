@@ -10,7 +10,7 @@ export function mountArchiveBridge(game, project, metaBridge) {
   let disposed = false, opened = false, lastFocus, page = '', pending, note;
   const element = (tag, text, className) => { const node = doc.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; };
   const button = (text, action) => { const node = element('button',text); node.type = 'button'; node.addEventListener('click',action); return node; };
-  const slotsButton = button('存档管理',openSlots), collectionButton = button('结局与图鉴',openCollection);
+  const slotsButton = button('存档管理',() => openSlots()), collectionButton = button('结局与图鉴',() => openCollection());
   slotsButton.dataset.resetControl = 'slots'; collectionButton.dataset.resetControl = 'collection';
   toolbar.insertBefore(slotsButton,status); toolbar.insertBefore(collectionButton,status);
   const controls = element('div',undefined,'reset-toolbar-controls');
@@ -39,7 +39,10 @@ export function mountArchiveBridge(game, project, metaBridge) {
     const head = element('header',undefined,'reset-panel-head'), close = button('关闭',closePanel);
     close.dataset.resetClose = ''; head.append(element('h2',title),close); panel.append(head);
     note = element('p','','reset-note'); note.setAttribute('role','status');
-    queueMicrotask(() => { if (!disposed && opened && close.isConnected) close.focus(); });
+    // A rebuilt page can restore a specific slot action or gallery card first.
+    queueMicrotask(() => {
+      if (!disposed && opened && close.isConnected && !panel.contains(doc.activeElement)) close.focus();
+    });
     return true;
   }
   function closePanel() {
@@ -52,14 +55,14 @@ export function mountArchiveBridge(game, project, metaBridge) {
     if (!canManage()) { tell('这一段时间无法存读档。'); return; }
     try { action(); } catch (error) { tell(/quota/i.test(String(error?.name)+' '+String(error?.message)) ? '存储空间不足，已有存档保持不变。' : error instanceof Error ? error.message : '操作失败，已有存档保留。'); }
   }
-  function confirm(title, description, action) {
+  function confirm(title, description, action, back) {
     panel.replaceChildren(); modal.setAttribute('aria-label',title); modal.dataset.page = 'confirm';
     panel.append(element('h2',title),element('p',description));
-    const row = element('div',undefined,'reset-row'), cancel = button('取消',openSlots), accept = button('确认',() => guarded(action));
+    const row = element('div',undefined,'reset-row'), cancel = button('取消',back), accept = button('确认',() => guarded(action));
     accept.dataset.resetConfirm = ''; row.append(cancel,accept); panel.append(row); note = element('p','','reset-note'); note.setAttribute('role','status'); panel.append(note);
     pending = action; cancel.focus();
   }
-  function openSlots() {
+  function openSlots(focusSlot, focusAction = 'save') {
     if (!canManage() || !begin('slots','存档管理')) return;
     panel.append(element('p',`当前位置：${position(session.getView().frame.sceneId)}`,'reset-current-position'));
     panel.append(element('p','6 个手动存档槽。读取前会确认，快速存档保持独立。','reset-muted'));
@@ -72,8 +75,8 @@ export function mountArchiveBridge(game, project, metaBridge) {
       if (slot) card.append(element('p',slot.excerpt,'reset-excerpt'));
       const row = element('div',undefined,'reset-row');
       const save = button(slot ? '覆盖' : '保存',() => guarded(() => {
-        const write = () => { store.put(id,session.save(),session.getView().frame,slot); openSlots(); tell(`已保存至手动存档 ${id}`); };
-        if (slot) confirm(`覆盖手动存档 ${id}？`,`${slot.title}\n原存档将被当前进度替换。`,write); else write();
+        const write = () => { store.put(id,session.save(),session.getView().frame,slot); openSlots(id); tell(`已保存至手动存档 ${id}`); };
+        if (slot) confirm(`覆盖手动存档 ${id}？`,`${slot.title}\n原存档将被当前进度替换。`,write,() => openSlots(id)); else write();
       })); save.dataset.slotAction = 'save'; row.append(save);
       const load = button('读取',() => guarded(() => {
         const current = store.get(id,slot);
@@ -82,16 +85,22 @@ ${current.excerpt}
 当前未保存的进度会被替换。`,() => {
           const latest = store.get(id,current);
           session.restore(latest.save); closePanel(); tell(`已读取手动存档 ${id}`);
-        });
+        },() => openSlots(id,'load'));
       })); load.dataset.slotAction = 'load'; load.disabled = !slot; row.append(load);
       if (slot) {
-        const remove = button('删除',() => guarded(() => confirm(`删除手动存档 ${id}？`,`${slot.title}\n此操作仅删除这个手动存档。`,() => { store.remove(id,slot); openSlots(); tell(`已删除手动存档 ${id}`); })));
+        const remove = button('删除',() => guarded(() => confirm(`删除手动存档 ${id}？`,`${slot.title}\n此操作仅删除这个手动存档。`,() => { store.remove(id,slot); openSlots(id); tell(`已删除手动存档 ${id}`); },() => openSlots(id,'delete'))));
         remove.dataset.slotAction = 'delete'; row.append(remove);
       }
       card.append(row); list.append(card);
+      for (const control of row.children) control.setAttribute('aria-label',`${control.textContent}手动存档 ${id}`);
+      if (id === focusSlot) {
+        // The slot may have changed in another window while the prompt was open.
+        const target = [...row.children].find(node => node.dataset.slotAction === focusAction && !node.disabled);
+        (target ?? save).focus();
+      }
     });
   }
-  function openCollection() {
+  function openCollection(focusCG) {
     if (!begin('collection','结局与图鉴')) return;
     const meta = metaBridge.meta, endings = new Set(meta.endings), cgs = new Set(meta.cgs);
     panel.append(element('p',`结局 ${ENDINGS.filter(e => endings.has(e.id)).length} / ${ENDINGS.length} · CG ${CGS.filter(cg => cgs.has(cg.id)).length} / ${CGS.length}`,'reset-progress'));
@@ -113,13 +122,15 @@ ${current.excerpt}
       if (unlocked) { const image = element('img'); image.src = assets.url(cg.id,'cg'); image.alt = cg.title; image.loading = 'lazy'; item.append(image); }
       else item.append(element('span','未解锁','reset-cg-locked'));
       item.append(element('span',unlocked ? cg.title : `CG ${String(index+1).padStart(2,'0')}`)); grid.append(item);
-    }); panel.append(grid,note);
+    });
+    panel.append(grid,note);
+    if (focusCG) [...grid.children].find(node => node.dataset.cg === focusCG && !node.disabled)?.focus();
   }
   function showCG(cg) {
     if (!metaBridge.meta.cgs.includes(cg.id)) return;
     if (!begin('cg',cg.title)) return;
     const image = element('img'); image.src = assets.url(cg.id,'cg'); image.alt = cg.title; image.className = 'reset-cg-full';
-    panel.append(image,button('返回图鉴',openCollection),note);
+    panel.append(image,button('返回图鉴',() => openCollection(cg.id)),note);
   }
   function key(event) {
     if (!opened) return;
