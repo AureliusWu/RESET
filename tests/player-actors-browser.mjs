@@ -2,6 +2,7 @@
 // Imported saves are canonical replay fixtures, explicitly disclosed below;
 // this is not a claim that a human read the entire novel from the title.
 import assert from 'node:assert/strict';
+import { clickViewControl } from './toolbar-browser.mjs';
 import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
@@ -125,6 +126,7 @@ try{
     await page.locator('[data-reset-enter]').click();await page.locator('.reset-title-gate').waitFor({state:'detached'});
     await load('c6_no_save');await until(async()=>await page.locator('[data-action=confirm_no_save]').count()>0,'irreversible confirmation');
     for(const selector of ['[data-control=save]','[data-control=load]','[data-control=restart]','[data-reset-control=slots]'])assert.equal(await page.locator(selector).isHidden(),true);
+    assert.notEqual(await page.locator('[data-control=restart]').getAttribute('hidden'),null,'An irreversible scene must hide New Game independently of compact layout');
     await shot('irreversible-confirmation');await page.locator('[data-action=confirm_no_save]').click();
     await until(async()=>await scene()==='c7_morning','October 25 morning');await shot('october-25-morning');
     await until(async()=>await scene()==='c7_linwan','the final riverside conversation');
@@ -133,7 +135,7 @@ try{
     await until(async()=>await page.title()==='回留 · 明天见'&&/已到达结局/.test(await page.locator('.vn-actions').innerText()),'True End');
     await shot('true-end-complete');
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('reset:meta:v1')).trueEnd),true);
-    await page.locator('[data-control=restart]').click();assert.equal(await scene(),project.entry);
+    await clickViewControl(page,'restart');assert.equal(await scene(),project.entry);
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('reset:meta:v1')).trueEnd),true);
     record.checks.push('Disclosed c6_no_save fixture, then actual irreversible confirmation and forward-only reading through October 25 and credits','True End allows a new game while retaining Meta');
   });

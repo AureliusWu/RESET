@@ -256,6 +256,9 @@ body #status {
   backdrop-filter: blur(20px);
   box-shadow: 0 -28px 68px #06101e55;
   scrollbar-color: #729696 transparent;
+  /* Rapid dialogue taps are game input. Keep scrolling and pinch zoom, but
+     don't let Android Chrome interpret two advances as a viewport zoom. */
+  touch-action: manipulation;
 }
 .vn-engine .vn-reading:focus { outline: none; }
 .vn-engine .vn-reading:focus-visible::before {

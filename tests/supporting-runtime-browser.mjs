@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { clickViewControl } from './toolbar-browser.mjs';
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -75,10 +76,21 @@ async function verifyRainyClassroom(page) {
     assert.ok(Math.abs(layout.gap) <= 1 && layout.framed, width + ': wrong speaking frame');
     assert.ok(!layout.clipped && layout.touch, width + ': clipped dialogue or unreachable controls');
   }
+  // The previous check leaves the viewport at 4K. Wait for the compact
+  // matchMedia change (which dismisses stale menus) to paint before opening it
+  // by keyboard; Locator.press alone can focus while that resize is pending.
   await page.setViewportSize({width:390,height:844});
-  const more = page.locator('[data-reset-control=more]');
-  await more.press('Enter');
-  await page.locator('[data-control=hide]').waitFor();
+  await page.waitForFunction(() => innerWidth===390 && innerHeight===844);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const more = page.getByRole('button',{name:'更多操作',exact:true});
+  const hide = page.locator('[data-control=hide]');
+  await more.waitFor({state:'visible'});
+  assert.equal(await hide.isHidden(),true,'compact actions start collapsed');
+  await more.focus();
+  assert.equal(await more.evaluate(b=>b===document.activeElement),true,'keyboard focus must be on More');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.querySelector('[data-reset-control=more]').getAttribute('aria-expanded')==='true');
+  await hide.waitFor({state:'visible'});
   await page.keyboard.press('Escape');
   assert.equal(await more.evaluate(b => b === document.activeElement && b.getAttribute('aria-expanded') === 'false'),true);
   await more.click();
@@ -90,8 +102,14 @@ async function verifyRainyClassroom(page) {
   await page.locator('.vn-restore').click();
   await page.locator('.vn-reading').waitFor();
   assert.equal(await current(),expected);
+  await page.setViewportSize({width:800,height:600});
+  assert.equal(await more.isVisible(),true,'compact native-size window must expose More');
+  assert.equal(await page.locator('[data-control=restart]').isVisible(),false,'New Game is grouped under More at this size');
+  await clickViewControl(page,'restart');
+  assert.equal(await current(),'r1_prologue_1842_pre01_01','visible More → New Game must truly restart');
+  assert.equal(await more.getAttribute('aria-expanded'),'false');
   await page.setViewportSize(original);
-  console.log('PASS Rainy classroom: 6 speaking frames, 44px tools, escape/focus, tap dismissal and hide/restore');
+  console.log('PASS Rainy classroom: 6 speaking frames, 44px tools, menu focus/dismissal/hide, and an 800x600 New Game through More');
 }
 
 async function verifyEnsembleComposition({page,project,sceneEntries,loadFixture,out,dist}) {

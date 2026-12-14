@@ -50,6 +50,20 @@ export async function verifyPlayerExperience({browser,page,base,fixtures,project
         assert.fail(`Could not reach ${label} within ${max} dialogue advances`);
       };
       if(width===390){
+        await load(fixtures.witnesses.prologue_1842);
+        const reader=mobile.locator('.vn-reading');
+        assert.equal(await reader.evaluate(node=>getComputedStyle(node).touchAction),'manipulation',
+          'dialogue must allow scroll and pinch without treating consecutive taps as double-tap zoom');
+        const startScale=await mobile.evaluate(()=>visualViewport.scale);
+        const anchor=await reader.boundingBox();
+        assert.ok(anchor,'dialogue is touchable');
+        const x=anchor.x+anchor.width*.58, y=anchor.y+anchor.height*.61;
+        await mobile.touchscreen.tap(x,y);
+        await mobile.waitForTimeout(80);
+        await mobile.touchscreen.tap(x,y);
+        await mobile.waitForFunction(()=>document.querySelector('.vn-engine').dataset.line==='r1_prologue_1842_pre03_01');
+        assert.equal(await mobile.evaluate(()=>visualViewport.scale),startScale);
+        pass('Two rapid touch taps advance two real opening lines without a browser zoom');
         await load(fixtures.witnesses.linwan_shadow);
         const legacyNext=mobile.locator('[data-control=next]');
         const nextStyle=await legacyNext.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return{opacity:s.opacity,width:r.width,height:r.height};});
