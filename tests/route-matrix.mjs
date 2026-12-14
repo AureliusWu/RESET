@@ -4,13 +4,41 @@ import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
 const dist=resolve(process.env.RESET_DIST||'dist');
-const project=JSON.parse(await readFile(resolve(dist,'project.json'),'utf8'));
+const projectBytes=await readFile(resolve(dist,'project.json'));
+const project=JSON.parse(projectBytes);
 const manifest=JSON.parse(await readFile(resolve(dist,'build-manifest.json'),'utf8'));
 const {createProject}=await import(pathToFileURL(resolve(dist,'lib/index.js')));
 const create=()=>createProject(project,'https://route-matrix.test/',{settings:{textDelayMs:0,reducedMotion:true}}).session;
 const initial=create();
 const snapshot=session=>{const save=session.save();save.state.history=[];return save;};
+
+// Optional visual witnesses are collected inside the real route enumeration;
+// an authored asset or a fabricated snapshot cannot count as a live witness.
+const visualOutput=process.env.RESET_VISUAL_WITNESSES;
+const visuals=new Map(), seenVisualLines=new Set();
+const noteVisual=(frame,source,session)=>{
+  if(!visualOutput)return;
+  const text=frame.text??'';
+  const lineKey=frame.lineId+'\u0000'+text;
+  seenVisualLines.add(lineKey);
+  const actions=frame.actions.map(action=>action.id).join(',');
+  const combat=frame.actions.length>0&&['faceless_first','faceless_second','c5_echo_fail'].includes(frame.sceneId);
+  const stage=frame.stage??{};
+  const key=JSON.stringify([frame.sceneId,frame.mode,stage.portrait??null,stage.background??null,stage.cg??null,
+    Boolean(stage.document),Boolean(frame.hotspots?.length),combat,actions,Boolean(frame.ending&&!frame.canAdvance)]);
+  const previous=visuals.get(key);
+  if(previous&&text.length<=previous.textLength)return;
+  visuals.set(key,{
+    key,sceneId:frame.sceneId,chapter:source.chapter,lineId:frame.lineId,
+    mode:frame.mode,speaker:frame.speaker,textLength:text.length,title:frame.title,location:source.location,
+    portrait:stage.portrait??null,background:stage.background??null,cg:stage.cg??null,
+    document:Boolean(stage.document),hotspots:Boolean(frame.hotspots?.length),ending:frame.ending??null,combat,actions,
+    save:snapshot(session)
+  });
+};
+
 const queue=[{save:snapshot(initial),trace:[],visits:{[project.entry]:1}}];initial.dispose();
 const scenes=new Map(project.scenes.map(s=>[s.id,s]));
 const reached=new Set(),lines=new Set(),actions=new Set(),terminals=[],recoveries=new Set(),variants=new Set();
@@ -32,7 +60,7 @@ while(queue.length){
       const alternate=variant&&(stats[variant.stat]||0)>=variant.min;
       assert.equal(frame.text,alternate?variant.text:original.text,frame.lineId);
       if(variant)variants.add(frame.lineId+'/'+Boolean(alternate));
-      lines.add(frame.lineId);
+      lines.add(frame.lineId);noteVisual(frame,source,session);
       if(frame.ending&&!frame.canAdvance){
         terminals.push({ending:frame.ending,trace:node.trace,stats:session.save().state.stats});
         replay.restore(session.save());assert.equal(replay.getView().frame.ending,frame.ending);
@@ -78,4 +106,13 @@ const replayChoices=project.scenes.filter(s=>reached.has(s.id)).flatMap(s=>(s.ch
 await mkdir('test-results/final-qa',{recursive:true});
 const report={schema:1,status:'PASS',version:project.version,contentFingerprint:manifest.contentFingerprint,reachableScenes:reached.size,canonicalScenes:project.scenes.length,reachableLines:lines.size,authoredChoicesCovered:replayChoices.length,processedFrontiers:processed,transitions,terminalPaths:terminals.length,endings:counts,methodRoutePairs:18,pairsCheckedFor:['normal-end','true-end'],retryPolicy:'At most two entries per scene per path; both repeatable deaths and their recoveries covered. Infinite retry sequences are not enumerated.',boundedEdges,reservedScenes:reserved,reservedPolicy:'Retained legacy route-open nodes have no canonical incoming edge; reviewed as source, not claimed playable.',variantCoverage,choices:replayChoices,paths:terminals};
 await writeFile('test-results/final-qa/route-matrix.json',JSON.stringify(report,null,2)+'\n');
+if(visualOutput) {
+  const declaredPortraits=project.assets.filter(asset=>asset.kind==='portrait').map(asset=>asset.id);
+  const usedPortraits=new Set([...visuals.values()].filter(record=>record.portrait).map(record=>record.portrait));
+  await writeFile(resolve(visualOutput),JSON.stringify({
+    ...report,paths:undefined,witnessMethod:'Bounded real session traversal; declared/seen portrait IDs differ from visible portrait IDs when a CG overlays them',
+    projectSha256:createHash('sha256').update(projectBytes).digest('hex'),uniqueSpokenVariants:seenVisualLines.size,declaredPortraits,unvisitedPortraits:declaredPortraits.filter(id=>!usedPortraits.has(id)),
+    witnesses:[...visuals.values()].toSorted((a,b)=>a.chapter-b.chapter||a.sceneId.localeCompare(b.sceneId)||a.lineId.localeCompare(b.lineId))
+  },null,2)+'\n');
+}
 console.log(JSON.stringify({...report,paths:undefined},null,2));

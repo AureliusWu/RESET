@@ -120,10 +120,9 @@ main#game{height:calc(100dvh - 30px - env(safe-area-inset-top) - env(safe-area-i
   .reset-brand-mark{width:min(25%,210px)!important}
   .vn-engine .vn-stage .vn-portrait{max-height:90%;max-width:42%}
 }
-/* Reading stage: the shipped 9:16 supporting portraits are full-length.
-   Frame them at the waist/knees, never on top of a classroom desk. Use the
-   actual dialogue height measured by the archive bridge; do not move the
-   heroine, CG, prop, or anomaly layers to compensate for these assets. */
+/* RESET uses medium dialogue framing for the whole human cast. The portrait
+   assets themselves remain full length; anomalies stay in a distance shot.
+   Stage geometry follows the real reading boundary, not a fixed pixel lift. */
 body { background: #0c141d; }
 main#game {
   width: min(100%, max(1280px, 178dvh), 3200px);
@@ -185,21 +184,18 @@ body #status {
   letter-spacing: .1em;
 }
 .vn-engine[data-story="true"] .vn-mode { display: none; }
-.vn-engine .vn-stage .vn-portrait:is(
-  [data-asset="xujiashu/neutral"], [data-asset="chengyan/neutral"],
-  [data-asset="gumingyuan/neutral"], [data-asset="chenlan/neutral"],
-  [data-asset="xurong/neutral"], [data-asset="luoxiumei/neutral"],
-  [data-asset="suyao/neutral"], [data-asset="hechuan/neutral"],
-  [data-asset="jiyao/neutral"], [data-asset="lincheng/neutral"],
-  [data-asset="shenyanqiu/neutral"], [data-asset="liangcheng/neutral"]
+/* These are independent layers: story CGs retain their authored framing, and
+   chat/call/document retain the engine's layout if added in a future chapter. */
+.vn-engine[data-mode="vn"] .vn-stage .vn-portrait[data-asset]:not(
+  [data-asset=""], [data-asset="faceless/neutral"], [data-asset="echochen/neutral"]
 ) {
-  --space: calc(100cqh - var(--reset-reading, 150px) - var(--support-headroom, 0px));
-  --width: min(var(--support-limit, 62%), var(--space) * .98);
-  width: var(--width);
-  height: min(var(--space), 130cqw);
+  --portrait-space: max(0px, calc(100cqh - var(--reset-reading, 150px) - var(--portrait-headroom, 0px)));
+  --portrait-width: min(var(--portrait-width-limit, 62cqw), var(--portrait-space) * .98, 1580px);
+  width: var(--portrait-width);
+  height: min(var(--portrait-space), var(--portrait-width) * 1.33);
   max-width: none;
   max-height: none;
-  right: max(0px, var(--support-anchor, 34%) - var(--width) / 2);
+  right: max(0px, var(--portrait-side, 34%) - var(--portrait-width) / 2);
   bottom: var(--reset-reading, 150px);
   object-fit: cover;
   object-position: center top;
@@ -209,14 +205,46 @@ body #status {
   height: calc(100% - var(--reset-reading, 150px));
   max-height: none;
 }
+
+/* The 2009 map and future message must both stay above the reading panel.
+   Their original vectors have different aspects; set width from safe height
+   rather than max-height on a wrapper that cannot crop or resize its SVG. */
+.vn-engine .vn-stage .reset-story-prop {
+  --clue-top: clamp(48px, 9cqh, 90px);
+  --clue-height: max(0px, calc(100cqh - var(--reset-reading, 150px) - var(--clue-top) - 14px));
+  left: clamp(12px, 3cqw, 44px);
+  right: auto;
+  transform: none;
+}
+.vn-engine .vn-stage .reset-story-prop-map {
+  top: var(--clue-top);
+  width: min(36cqw, 460px, var(--clue-height) * 920 / 620);
+}
+.vn-engine .vn-stage .reset-story-prop-phone {
+  top: calc(var(--clue-top) + var(--clue-height) / 2);
+  width: min(27cqw, 260px, var(--clue-height) * 520 / 900);
+  transform: translateY(-50%);
+}
 @container (width < 520px) {
-  .vn-engine .vn-stage .vn-portrait { --support-headroom: 42px; }
+  .vn-engine .vn-stage .vn-portrait { --portrait-headroom: 42px; }
+  .vn-engine .vn-stage .reset-story-prop { left: 10px; }
 }
 @container (aspect-ratio < 28 / 25) {
   .vn-engine .vn-stage .vn-portrait {
-    --support-limit: 100%;
-    --support-anchor: 44%;
+    --portrait-width-limit: 100cqw;
+    --portrait-side: 44%;
   }
+  /* The phone shares the character's height. The map hangs above and to
+     the left, so it does not need to shrink the speaker's shot. */
+  .vn-engine .vn-stage:has(.reset-story-prop-phone) .vn-portrait {
+    --portrait-width-limit: 76cqw;
+    --portrait-side: 34%;
+  }
+}
+.vn-engine[data-mode="vn"] .vn-stage:has(.vn-reading[hidden]) .vn-portrait:not(
+  [data-asset=""], [data-asset="faceless/neutral"], [data-asset="echochen/neutral"]
+) {
+  --portrait-headroom: clamp(60px, 16cqh, 180px);
 }
 
 /* Reserve a consistent block while the typewriter runs. Choices and longer

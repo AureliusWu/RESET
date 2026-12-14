@@ -7,7 +7,7 @@ import { loadSupportingArt } from '../scripts/supporting-art.mjs';
 import { supportingRuntimeWitnesses } from '../scripts/supporting-runtime.mjs';
 
 // Shared by final Web ZIP, installed Windows WebView2 and deployed Pages QA.
-export async function verifySupportingPortraits({ page, project, loadFixture, reset, out, pass = console.log, dist = resolve(process.env.RESET_DIST || 'dist'), viewports = [[1280,900],[390,844],[844,390],[3840,2160]], sequences = true }) {
+export async function verifySupportingPortraits({ page, project, loadFixture, reset, out, pass = console.log, dist = resolve(process.env.RESET_DIST || 'dist'), viewports = [[1280,900],[390,844],[844,390],[3840,2160]], sequences = true, checkComposition }) {
   await mkdir(out, { recursive: true });
   const art = await loadSupportingArt(resolve('.'));
   const policy = JSON.parse(await readFile('game/visual/r5-speaker-policy.json', 'utf8'));
@@ -78,6 +78,10 @@ export async function verifySupportingPortraits({ page, project, loadFixture, re
         await check(project.stage.lines[line.id].portrait, line.id);
         if (index < station.lines.length - 1) await page.locator('[data-control=next]').click();
       }
+    }
+    if (checkComposition) {
+      await reset();
+      await checkComposition({page,project,sceneEntries:runtime.sceneEntries,loadFixture,out,dist});
     }
     const report = { schema: 1, status: 'PASS', version: project.version, projectSha256: createHash('sha256').update(await readFile(resolve(dist,'project.json'))).digest('hex'), supportingCharacters: 12, approved: art.approved.size, speakerMapped: 12, runtimeVisible: runtime.runtimeVisible, domVisible: new Set(records.map(r => r.id)).size, runtimeVisitedLines: runtime.visitedLines, records, sequences: sequenceRecords, screenshots, productionProjectOverride: false, evidenceMethod: 'Canonical entry/choice traversal produces replay saves; the shipped player imports them through Settings. Runtime frames and real DOM must agree. Sequential playback uses visible Next controls.', physicalDevice: false };
     await writeFile(resolve(out, 'supporting-runtime.json'), JSON.stringify(report, null, 2) + '\n');
