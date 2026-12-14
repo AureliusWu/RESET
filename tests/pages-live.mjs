@@ -11,11 +11,13 @@ const checks=[],errors=[],pass=name=>{checks.push(name);console.log('PASS',name)
 let browser,context,page,project;
 const enterTitle=async()=>{
   const title=page.locator('.reset-title-gate');
-  if(await title.count()){
-    await title.waitFor({state:'visible'});
-    const enter=page.locator('[data-reset-enter]');assert.equal(await enter.isEnabled(),true);
-    await enter.click();await title.waitFor({state:'detached'});
-  }
+  const enter=title.locator('[data-reset-enter]');
+  // A mount or reload can render the engine before it installs the title gate.
+  // Require the real action on every navigation, then wait for the overlay to leave.
+  await title.waitFor({state:'visible'});
+  await enter.waitFor({state:'visible'});
+  await enter.click();
+  await title.waitFor({state:'detached'});
 };
 try{
   for(let attempt=0;attempt<60;attempt++){
