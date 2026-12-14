@@ -29,6 +29,8 @@ try {
   const enter = async () => { await page.locator('[data-reset-enter]').click(); await page.locator('.reset-title-gate').waitFor({state:'detached'}); };
   await enter();
   const reset = async () => { await page.reload(); await enter(); };
+  await verifyRainyClassroom(page);
+  await reset();
   const loadFixture = async save => {
     await page.locator('[data-control=settings]').click();
     await page.locator('input[type=file]').setInputFiles({name:'canonical-npc-witness.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(save))});
@@ -37,3 +39,57 @@ try {
   const report = await verifySupportingPortraits({page,project,loadFixture,reset,out,dist});
   assert.deepEqual(errors, []); console.log(JSON.stringify({status:report.status,runtimeVisible:report.runtimeVisible,domVisible:report.domVisible,viewportChecks:report.records.length,sequentialLines:report.sequences.length}));
 } finally { await browser?.close(); await new Promise(r => server.close(r)); }
+
+// Reproduce the reported frame via the title and keyboard. A decoded image
+// alone can pass the cast gate even if its shoes float high above the text.
+async function verifyRainyClassroom(page) {
+  const original = page.viewportSize();
+  const current = () => page.locator('.vn-engine').getAttribute('data-line');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Space');
+  const expected = 'r1_prologue_1842_pre03_01';
+  assert.equal(await current(), expected);
+  await page.locator('.vn-portrait[data-asset="xujiashu/neutral"]').waitFor();
+  for (const [width,height] of [[1600,1050],[390,844],[320,568],[844,390],[568,320],[3840,2160]]) {
+    await page.setViewportSize({width,height});
+    const layout = await page.evaluate(async () => {
+      const image = document.querySelector('.vn-portrait');
+      await image.decode();
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const portrait = image.getBoundingClientRect();
+      const reading = document.querySelector('.vn-reading');
+      const rail = document.querySelector('.reset-toolbar-controls');
+      const controls = [...document.querySelectorAll('.vn-toolbar button')]
+        .filter(b => b.getClientRects().length).map(b => b.getBoundingClientRect());
+      return {
+        gap: reading.getBoundingClientRect().top - portrait.bottom,
+        // Source is 9:16. A wider frame with cover must crop from the top,
+        // not contain the full floating sprite or clip the speaker's face.
+        framed: getComputedStyle(image).objectFit === 'cover' &&
+          getComputedStyle(image).objectPosition.endsWith(' 0%') && portrait.width / portrait.height > .65,
+        clipped: reading.scrollHeight > reading.clientHeight + 1 || rail.scrollWidth > rail.clientWidth + 1,
+        touch: controls.every(r => r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight)
+      };
+    });
+    assert.ok(Math.abs(layout.gap) <= 1 && layout.framed, width + ': wrong speaking frame');
+    assert.ok(!layout.clipped && layout.touch, width + ': clipped dialogue or unreachable controls');
+  }
+  await page.setViewportSize({width:390,height:844});
+  const more = page.locator('[data-reset-control=more]');
+  await more.press('Enter');
+  await page.locator('[data-control=hide]').waitFor();
+  await page.keyboard.press('Escape');
+  assert.equal(await more.evaluate(b => b === document.activeElement && b.getAttribute('aria-expanded') === 'false'),true);
+  await more.click();
+  await page.locator('.vn-reading').click();
+  assert.equal(await current(),expected,'dismissing tools must not advance the line');
+  assert.equal(await more.getAttribute('aria-expanded'),'false');
+  await more.click();
+  await page.locator('[data-control=hide]').click();
+  await page.locator('.vn-restore').click();
+  await page.locator('.vn-reading').waitFor();
+  assert.equal(await current(),expected);
+  await page.setViewportSize(original);
+  console.log('PASS Rainy classroom: 6 speaking frames, 44px tools, escape/focus, tap dismissal and hide/restore');
+}
