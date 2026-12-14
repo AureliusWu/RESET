@@ -3,11 +3,12 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 
-export const evidencePath='docs/evidence/npc-v1.3.1';
+const presentationEvidencePath='docs/evidence/npc-v1.3.1';
+export const evidencePath='docs/evidence/frontend-v1.3.2';
 const contractPath='docs/evidence/final-v1.3.0';
 export const chapters=Array.from({length:7},(_,i)=>`game/content/chapters/0${i+1}.json`);
-export const sourceFiles=[...chapters,...['archive','archive-data','combat','direction','experience','meta','pwa','sfx','ui'].map(n=>`game/runtime/${n}.mjs`),'game/runtime/experience.css','game/runtime/direction.css','scripts/final-review.mjs','scripts/check-final-review.mjs','tests/player-actors-browser.mjs','tests/route-matrix.mjs','tests/browser-release.mjs','tests/pwa-upgrade-browser.mjs','tests/combat-player.mjs','game/content/runtime.json','scripts/build.mjs','scripts/portrait-cues.mjs','scripts/supporting-runtime.mjs','scripts/check-r5-supporting-cast.mjs','tests/supporting-portraits-browser.mjs','tests/supporting-runtime-browser.mjs','tests/portrait-runtime.test.mjs','tests/player-experience-browser.mjs','tests/linwan-art-browser.mjs','tests/windows-launch.mjs','tests/pages-live.mjs',`${evidencePath}/presentation-migration.json`];
-export const packageFiles=['project.json','index.html','app.mjs','archive.mjs','archive-data.mjs','combat.mjs','direction.mjs','direction-data.mjs','direction.css','experience.mjs','experience.css','meta.mjs','pwa.mjs','sfx.mjs','ui.mjs'];
+export const sourceFiles=[...chapters,...['archive','archive-data','combat','direction','experience','meta','pwa','sfx','ui'].map(n=>`game/runtime/${n}.mjs`),'game/runtime/experience.css','game/runtime/direction.css','scripts/final-review.mjs','scripts/check-final-review.mjs','tests/player-actors-browser.mjs','tests/route-matrix.mjs','tests/browser-release.mjs','tests/pwa-upgrade-browser.mjs','tests/combat-player.mjs','game/content/runtime.json','scripts/build.mjs','scripts/portrait-cues.mjs','scripts/supporting-runtime.mjs','scripts/check-r5-supporting-cast.mjs','tests/supporting-portraits-browser.mjs','tests/supporting-runtime-browser.mjs','tests/portrait-runtime.test.mjs','tests/player-experience-browser.mjs','tests/linwan-art-browser.mjs','tests/windows-launch.mjs','tests/pages-live.mjs','tests/toolbar-browser.mjs','tests/portrait-audit-browser.mjs','tests/release.test.mjs','game/content/manifest.json','game/content/zzzz-release-v1.json','ENGINE.lock.json','package.json','package-lock.json',`${presentationEvidencePath}/presentation-migration.json`];
+export const packageFiles=['project.json','index.html','app.mjs','archive.mjs','archive-data.mjs','combat.mjs','direction.mjs','direction-data.mjs','direction.css','experience.mjs','experience.css','meta.mjs','pwa.mjs','sfx.mjs','ui.mjs','manifest.webmanifest','sw.js'];
 export const sha256=value=>createHash('sha256').update(value).digest('hex');
 export function canonical(value){
   if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';
@@ -26,7 +27,7 @@ export async function hashes(root,files){
 }
 export async function checkContent(root){
   const contract=JSON.parse(await readFile(resolve(root,contractPath,'content-contract.json'),'utf8'));
-  const migration=JSON.parse(await readFile(resolve(root,evidencePath,'presentation-migration.json'),'utf8'));
+  const migration=JSON.parse(await readFile(resolve(root,presentationEvidencePath,'presentation-migration.json'),'utf8'));
   assert.equal(migration.baseline,'a92bd91e29dd1b07a17a80c2e909b48c22fbe3df');
   assert.equal(migration.chapters.reduce((n,c)=>n+c.removedNoSprite.length,0),29);
   assert.equal(contract.baseline,'6f1017c0f24c44fdec18d9af0ce8616c8a161aad');
@@ -54,14 +55,28 @@ export async function checkContent(root){
   return{scenes,lines,baseline:contract.baseline};
 }
 export async function checkReview(root,dist){
-  const review=JSON.parse(await readFile(resolve(root,evidencePath,'ai-review.json'),'utf8'));
+  const manifest=JSON.parse(await readFile(resolve(dist,'build-manifest.json'),'utf8'));
+  assert.equal(manifest.version,'reset-v1.3.2','Only v1.3.2 may use this release review');
+  let raw;
+  try { raw=await readFile(resolve(root,evidencePath,'ai-review.json'),'utf8'); }
+  catch(error) {
+    if(error.code!=='ENOENT')throw error;
+    throw new Error('v1.3.2 independent release review is missing; follow '+evidencePath+'/README.md before publishing');
+  }
+  const review=JSON.parse(raw);
+  assert.equal(review.schema,1);
+  assert.equal(review.subject?.version,manifest.version,'Review must explicitly identify the release');
+  assert.equal(review.subject.contentFingerprint,manifest.contentFingerprint,'Review is not bound to this package fingerprint');
+  assert.match(review.subject.sourceCommit,/^[a-f0-9]{40}$/);
+  assert.ok(review.reviewer?.length>0&&Number.isFinite(Date.parse(review.reviewedAt)),'Reviewer and review date required');
   assert.equal(review.type,'ai-simulated-human');assert.equal(review.status,'PASS');
-  assert.ok(review.authorization?.quote?.includes('发布'),'Explicit release/review authorization missing');
+  assert.ok(review.authorization?.quote?.includes('发布')&&review.authorization.scope?.includes('v1.3.2'),'Explicit v1.3.2 release/review authorization missing');
   assert.equal(review.realHumanParticipants,'NOT_CLAIMED');assert.equal(review.physicalDevices,'NOT_RUN');
   assert.deepEqual(review.subject.sourceSha256,await hashes(root,sourceFiles),'Review is stale for the current narrative/runtime sources');
   assert.deepEqual(review.subject.packageSha256,await hashes(dist,packageFiles),'Reviewed runtime differs from the final package');
-  assert.ok(review.observations?.length>=6,'Independent player observations missing');
-  assert.ok(review.screenshots?.length>=8,'Reviewed screenshot evidence incomplete');
+  assert.ok(review.observations?.length>=6&&review.observations.every(t=>typeof t==='string'&&t.trim().length>=20),'Independent player observations missing');
+  assert.ok(review.screenshots?.length>=8&&new Set(review.screenshots.map(s=>s.file)).size===review.screenshots.length,'Reviewed screenshot evidence incomplete or duplicated');
+  assert.deepEqual(new Set(review.screenshots.map(s=>s.source)),new Set(['supporting-runtime','player-actors']),'Read screenshots from both canonical reports');
   const actorsRaw=await readFile(resolve(root,evidencePath,'player-actors.json'));
   assert.equal(sha256(actorsRaw),review.playerActorReportSha256,'Player-actor report changed');
   const actors=JSON.parse(actorsRaw);

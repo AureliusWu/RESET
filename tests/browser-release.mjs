@@ -111,12 +111,21 @@ try{
       }
       await moveTo('d',p=>p.x>=700);await page.screenshot({path:out+`/combat-${id}-${outcome}.png`});
       if(outcome==='win'&&id==='c5_echo_fail')await defeatEchoWithHeavyAttacks(page);
-      else if(outcome==='win')for(let hit=0;hit<500;hit++){
-        if(!await page.locator('.reset-combat').count())break;
-        try{
-          if(id==='faceless_second')await page.locator('.reset-combat [data-key=KeyK]').tap({force:true,timeout:1000});else await page.keyboard.press('k');
-        }catch(error){if(!await page.locator('.reset-combat').count())break;throw error}
-        await page.waitForTimeout(60);
+      else if(outcome==='win'){
+        // A visible result precedes removal of the full-screen combat layer.
+        // Stop sending input at that result, rather than force-tapping obsolete
+        // coordinates that may now belong to the underlying story or toolbar.
+        const combatEnded=()=>page.evaluate(()=>{
+          const hud=document.querySelector('.reset-combat__state');
+          return !hud || / · (突破|死亡)。$/.test(hud.textContent??'');
+        });
+        for(let hit=0;hit<500;hit++){
+          if(await combatEnded())break;
+          try{
+            if(id==='faceless_second')await page.locator('.reset-combat [data-key=KeyK]').tap({timeout:1000});else await page.keyboard.press('k');
+          }catch(error){if(await combatEnded())break;throw error}
+          await page.waitForTimeout(60);
+        }
       }
       if(outcome==='lose'){
         await page.waitForFunction(()=>document.querySelector('.reset-combat__state')?.textContent.includes('生命 0/5'),null,{timeout:45000,polling:25});
@@ -128,10 +137,33 @@ try{
         await page.locator('[data-combat-resume]').click();
         pass(`Combat ${id}: a native-host pause during the result delay waits for explicit resume`);
       }
-      await page.locator('.reset-combat').waitFor({state:'detached',timeout:45000});
-      const next=await scene(), expected={faceless_first:{win:'faceless_pattern',lose:'death_fifth'},faceless_second:{win:'breakthrough_first',lose:'death_sixth'},c5_echo_fail:{win:'c5_echo_pattern',lose:'c5_echo_death'}}[id][outcome];
-      assert.equal(next,expected,`${id} ${outcome}`);
-      assert.equal(await page.locator('.vn-engine').getAttribute('data-paused'),'false');
+      const expected={faceless_first:{win:'faceless_pattern',lose:'death_fifth'},faceless_second:{win:'breakthrough_first',lose:'death_sixth'},c5_echo_fail:{win:'c5_echo_pattern',lose:'c5_echo_death'}}[id][outcome];
+      const [firstLine,secondLine]=project.scenes.find(entry=>entry.id===expected).lines;
+      assert.ok(firstLine&&secondLine,`${expected} must have readable follow-up lines`);
+      const story=page.locator('.vn-engine');
+      try{
+        await page.waitForFunction(({expected,line})=>{
+          const game=document.querySelector('.vn-engine');
+          return !document.querySelector('.reset-combat') && game?.dataset.scene===expected &&
+            game.dataset.line===line && game.dataset.paused==='false' && game.dataset.ready==='true';
+        },{expected,line:firstLine.id},{timeout:45000,polling:50});
+      }catch(error){
+        const observed=await page.evaluate(()=>{
+          const game=document.querySelector('.vn-engine');
+          return {scene:game?.dataset.scene,line:game?.dataset.line,paused:game?.dataset.paused,ready:game?.dataset.ready,
+            visibility:document.visibilityState,combat:document.querySelector('.reset-combat__state')?.textContent,
+            panel:game?.querySelector('.vn-modal:not([hidden])')?.getAttribute('aria-label'),
+            archive:Boolean(game?.querySelector('[data-reset-dialog]:not([hidden])'))};
+        });
+        assert.fail(`${id} ${outcome} did not resume at ${expected}/${firstLine.id}: ${JSON.stringify(observed)} (${error.name})`);
+      }
+      assert.equal(await scene(),expected,`${id} ${outcome}`);
+      assert.equal(await story.getAttribute('data-paused'),'false');
+      await control('next').click();
+      await page.waitForFunction(({expected,line})=>{
+        const game=document.querySelector('.vn-engine');
+        return game?.dataset.scene===expected && game.dataset.line===line && game.dataset.paused==='false';
+      },{expected,line:secondLine.id});
       if(outcome==='lose'&&id!=='c5_echo_fail'){
         await advanceUntil(async()=>await page.locator('.vn-actions [data-action="@continue"]').count()>0,`${id} retry action`);
         assert.equal(await page.locator('.vn-actions [data-action="@continue"]').innerText(),'重新尝试');

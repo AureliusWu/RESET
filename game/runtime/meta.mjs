@@ -1,7 +1,11 @@
 import { CGS } from './archive-data.mjs';
 const META_KEY = 'reset:meta:v1';
-const STORY_VERSION = 'reset-v1.3.1';
-const LEGACY_VERSIONS = new Set(['reset-v1.0.0','reset-v1.0.1','reset-v1.1.0','reset-v1.2.0-dev','reset-v1.2.0-rc.1','reset-v1.2.0-rc.2','reset-v1.2.0','reset-v1.2.1-dev','reset-v1.2.1','reset-v1.2.2','reset-v1.2.3','reset-v1.3.0']);
+const STORY_VERSION = 'reset-v1.3.2';
+// 1.3.2 keeps the same canonical scenes and save shape as the immutable 1.3.1
+// release. Persist the compatible story identity so a verified Pages rollback
+// can still read new quick saves, manual slots and exported backups.
+const SAVE_STORY_VERSION = 'reset-v1.3.1';
+const LEGACY_VERSIONS = new Set(['reset-v1.0.0','reset-v1.0.1','reset-v1.1.0','reset-v1.2.0-dev','reset-v1.2.0-rc.1','reset-v1.2.0-rc.2','reset-v1.2.0','reset-v1.2.1-dev','reset-v1.2.1','reset-v1.2.2','reset-v1.2.3','reset-v1.3.0',SAVE_STORY_VERSION]);
 const CG_IDS = new Set(CGS.map(cg => cg.id));
 export const IRREVERSIBLE_SCENES = Object.freeze(['c6_no_save','c6_walk_forward','c6_escape','c6_echo_goodbye','c6_last_door','c7_morning','c7_after','c7_linwan','c7_credits']);
 const IRREVERSIBLE = new Set(IRREVERSIBLE_SCENES);
@@ -27,7 +31,11 @@ export function mountMetaBridge(game){
       if(name==='restore'&&args[0]?.schema===1&&args[0]?.game==='reset'&&LEGACY_VERSIONS.has(args[0]?.state?.storyVersion)){
         args[0]={...args[0],state:{...args[0].state,storyVersion:STORY_VERSION}};
       }
-      return original.apply(session,args);
+      const result=original.apply(session,args);
+      if(name==='save'&&result?.schema===1&&result.game==='reset'&&result.state?.storyVersion===STORY_VERSION){
+        return {...result,state:{...result.state,storyVersion:SAVE_STORY_VERSION}};
+      }
+      return result;
     };
     originals.set(name,{own,guarded});session[name]=guarded;
   }

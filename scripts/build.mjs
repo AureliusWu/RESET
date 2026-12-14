@@ -66,7 +66,7 @@ function applyPack(project, pack) {
 async function walkFiles(directory) {
   const result = [];
   async function visit(path) {
-    for (const entry of await readdir(path, { withFileTypes: true })) {
+    for (const entry of (await readdir(path, { withFileTypes: true })).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)) {
       const absolute = resolve(path, entry.name);
       if (entry.isDirectory()) await visit(absolute);
       else result.push({ name: relative(directory, absolute).split(sep).join('/'), bytes: await readFile(absolute) });
@@ -86,7 +86,7 @@ async function injectGameRuntime(project) {
   for (const file of ['title-key-visual.webp','save-anomaly.webp','ending-collection-header.webp','cg-gallery-header.webp','combat-hud-key-visual.webp']) {
     await copyFile(resolve(uiRuntimeDir, file), resolve(uiOutputDir, file));
   }
-  for (const file of ['README.md', 'LICENSE.md', 'CHANGELOG_v1.3.1.md']) {
+  for (const file of ['README.md', 'LICENSE.md', 'CHANGELOG_v1.3.2.md']) {
     await copyFile(resolve(root, file), resolve(output, file));
   }
   for (const file of ['direction.mjs','direction.css','sfx.mjs','combat.mjs','meta.mjs','archive.mjs','archive-data.mjs','experience.css','experience.mjs','ui.mjs','pwa.mjs']) {
