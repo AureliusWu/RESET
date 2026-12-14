@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { clickViewControl } from './toolbar-browser.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -47,7 +48,7 @@ try{
   await verifySupportingPortraits({page,project,loadFixture:npcLoad,reset:npcReset,out:out+'/npc-online',pass,dist:resolve('published'),viewports:[[390,844]],sequences:false});
   await control('settings').click();await page.locator('input[type=file]').setInputFiles({name:'acceptance-true-end.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixtures.endings['true-end']))});
   await page.locator('.vn-modal').waitFor({state:'hidden'});await page.waitForFunction(()=>document.title==='回留 · 明天见');
-  assert.equal(await page.title(),'回留 · 明天见');await control('restart').click();
+  assert.equal(await page.title(),'回留 · 明天见');await clickViewControl(page,'restart');
   pass('Public True End restore unlocks retained Meta and restarts cleanly on the deployed release');
   await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.querySelector('.vn-toolbar').getBoundingClientRect().bottom<=innerHeight));
   await page.screenshot({path:out+'/online-mobile.png',fullPage:true});

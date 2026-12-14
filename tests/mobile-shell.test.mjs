@@ -28,7 +28,8 @@ test('dialogue advances from reading surface or Enter/Space without a visible ne
 test('R7 keeps story props below portraits and moves the mobile map into a safe side area',()=>{
   assert.match(pwa,/\.vn-engine \.vn-stage \.vn-portrait\{z-index:4!important/);
   assert.match(pwa,/\.vn-engine \.vn-stage \.reset-story-prop\{z-index:2!important/);
-  assert.match(pwa,/reset-story-prop-map\{left:10px!important;right:auto!important;top:64px!important;width:min\(38%,260px\)!important/);
+  assert.match(css,/reset-story-prop-map\s*\{[^}]*width: min\(36cqw, 460px, var\(--clue-height\) \* 920 \/ 620\)/);
+  assert.match(css,/reset-story-prop-phone\s*\{[^}]*width: min\(27cqw, 260px, var\(--clue-height\) \* 520 \/ 900\)/);
   assert.match(pwa,/\.vn-engine \.vn-stage \.vn-portrait\{[^}]*animation:none!important;transition:none!important/);
 });
 

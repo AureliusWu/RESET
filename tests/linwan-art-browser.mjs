@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { clickViewControl } from './toolbar-browser.mjs';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -51,7 +52,7 @@ export async function verifyLinwanArt({page,project,fixtures,loadFixture,control
   }
   const originalViewport=page.viewportSize();
   try {
-    await control('restart').click();
+    await clickViewControl(page,'restart');
     await advanceUntil(async()=>await page.locator('[data-action=watch_linwan]').count()>0,'watch_linwan choice');
     await page.locator('[data-action=watch_linwan]').click();
     await advanceUntil(async()=>await portrait.getAttribute('data-asset')==='linwan/neutral','Lin Wan first speaking turn');await ready('neutral');

@@ -1,5 +1,6 @@
 // Acceptance against the built package, run on the CI runner's isolated browsers.
 import assert from 'node:assert/strict';
+import { clickViewControl } from './toolbar-browser.mjs';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { resolve, extname, sep } from 'node:path';
@@ -81,7 +82,7 @@ try{
   const historyProbe=(await firstHistory.innerText()).trim().slice(0,6);assert.ok(historyProbe.length>0);
   await page.getByLabel('搜索已读记录').fill(historyProbe);assert.ok(await page.locator('.vn-record').count());await page.getByRole('button',{name:'关闭',exact:true}).click();
   await control('auto').click();await page.waitForSelector('.vn-actions [data-action]');const choiceScene=await scene();await page.waitForTimeout(500);assert.equal(await scene(),choiceScene);
-  await control('restart').click();await control('skip').click();await page.waitForSelector('.vn-actions [data-action]');assert.equal(await scene(),choiceScene);
+  await clickViewControl(page,'restart');await control('skip').click();await page.waitForSelector('.vn-actions [data-action]');assert.equal(await scene(),choiceScene);
   pass('Settings, history search, auto at choices and read-only skip work in the packaged UI');
   for(const [id,save] of Object.entries(fixtures.endings).filter(([id])=>id!=='true-end')){
     await loadFixture(save);assert.match(await page.locator('.vn-actions').innerText(),/已到达结局/);
@@ -140,7 +141,7 @@ try{
   }pass('All three real-time combats accept movement/heavy attacks; actual wins and deaths resume the canonical VN branch');
   const combatMeta=await page.evaluate(()=>JSON.parse(localStorage.getItem('reset:combat-meta:v1')));for(const id of Object.keys(fixtures.combat))assert.ok(combatMeta[id]>=2);
   pass('Combat attempt history survives restore and repeated encounters');
-  await loadFixture(fixtures.witnesses.c6_no_save);assert.equal(await control('save').isHidden(),true);assert.equal(await control('load').isHidden(),true);assert.equal(await control('restart').isHidden(),true);
+  await loadFixture(fixtures.witnesses.c6_no_save);assert.equal(await control('save').isHidden(),true);assert.equal(await control('load').isHidden(),true);assert.equal(await control('restart').isHidden(),true);assert.notEqual(await control('restart').getAttribute('hidden'),null,'Meta must hide New Game even when More is closed');
   assert.equal(await page.locator('[data-reset-control=slots]').isHidden(),true);
   const irreversibleLoads=await page.evaluate(()=>JSON.parse(localStorage.getItem('reset:meta:v1')).loads);
   await page.locator('[data-reset-control=collection]').click();assert.equal(await page.locator('[data-slot-action]').count(),0);await page.keyboard.press('Escape');
@@ -156,7 +157,7 @@ try{
   const meta=await page.evaluate(()=>JSON.parse(localStorage.getItem('reset:meta:v1')));assert.equal(meta.trueEnd,true);assert.ok(meta.endings.includes('true-end'));
   assert.ok(meta.cgs.includes('true-end-riverside-cg'));
   await page.screenshot({path:out+'/true-end.png',fullPage:true});
-  await control('restart').click();assert.equal(await scene(),start);assert.equal(await page.title(),'回留 · 明天见');
+  await clickViewControl(page,'restart');assert.equal(await scene(),start);assert.equal(await page.title(),'回留 · 明天见');
   await page.locator('[data-reset-control=collection]').click();assert.equal(await page.locator('.reset-ending[data-unlocked=true]').count(),13);await page.keyboard.press('Escape');
   pass('True Route blocks toolbar/history/settings bypasses, reaches True End and permits replay with retained Meta');
   await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
