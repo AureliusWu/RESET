@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "type": "scripted-ui-player-actors",
+  "status": "PASS",
+  "version": "reset-v1.3.2",
+  "projectSha256": "39237cf97561555d2315cc3c54da1851b469ec71a0df84556238f38f74378cbf",
+  "independentAiObservation": "REQUIRED_SEPARATELY",
+  "realHumanParticipants": "NOT_CLAIMED",
+  "physicalDevices": "NOT_RUN",
+  "actors": [
+    {
+      "id": "first-time-keyboard",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "entry": "fresh profile",
+      "fixtures": [],
+      "checks": [
+        "Fresh title traps Tab/Shift+Tab; Enter enters once and returns focus to reading",
+        "Real first choice enters Lin Wan scene and actual shadow paragraph",
+        "Long dialogue stays above the actual portrait, scene props and transient direction lights"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-six-routes",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "entry": "fresh profile",
+      "fixtures": [
+        {
+          "scene": "route_focus_choice",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "route_focus_choice",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "route_focus_choice",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "route_focus_choice",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "route_focus_choice",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "route_focus_choice",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        }
+      ],
+      "checks": [
+        "linwan: canonical focus fixture -> real route choice -> normal decision -> final paragraph and persistent ending Meta",
+        "xiaoman: canonical focus fixture -> real route choice -> normal decision -> final paragraph and persistent ending Meta",
+        "xuqi: canonical focus fixture -> real route choice -> normal decision -> final paragraph and persistent ending Meta",
+        "tinglan: canonical focus fixture -> real route choice -> normal decision -> final paragraph and persistent ending Meta",
+        "tangli: canonical focus fixture -> real route choice -> normal decision -> final paragraph and persistent ending Meta",
+        "nanxing: canonical focus fixture -> real route choice -> normal decision -> final paragraph and persistent ending Meta"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "returning-six-slots",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "entry": "fresh profile",
+      "fixtures": [
+        {
+          "scene": "prologue_1842",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "linwan_shadow",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "archive_room",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "route_focus_choice",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "chapter5_gate",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "c5_request",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        },
+        {
+          "scene": "prologue_1842",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        }
+      ],
+      "checks": [
+        "Six distinct canonical story positions saved through visible manual-slot controls",
+        "Cancel preserves current paragraph; confirmed slot 6 restore does not rewrite the archive or quick-save"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "true-route-reader",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "entry": "fresh profile",
+      "fixtures": [
+        {
+          "scene": "c6_no_save",
+          "method": "Settings backup import; canonical replay save from runtime discovery"
+        }
+      ],
+      "checks": [
+        "Disclosed c6_no_save fixture, then actual irreversible confirmation and forward-only reading through October 25 and credits",
+        "True End allows a new game while retaining Meta"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "desktop-title.png",
+      "actor": "first-time-keyboard",
+      "scene": "prologue_1842",
+      "line": "r1_prologue_1842_pre01_01",
+      "sha256": "72d295843d20fd6bc05ccfdabc88f1f858fe66bb77a0fe90f6341b3fbc308fd8"
+    },
+    {
+      "file": "desktop-first-anomaly.png",
+      "actor": "first-time-keyboard",
+      "scene": "linwan_shadow",
+      "line": "l002",
+      "sha256": "951675a4be615e6b1f8da1d0b0c3f742b5337b0290213a0eaf5729de2ed526b2"
+    },
+    {
+      "file": "desktop-long-dialogue.png",
+      "actor": "first-time-keyboard",
+      "scene": "linwan_shadow",
+      "line": "r1_linwan_shadow_post09_01",
+      "sha256": "6c11ee9d1f743fd2409cf50f0476a1ce0f49f15518a93e203148d55e1fc93ed2"
+    },
+    {
+      "file": "mobile-title.png",
+      "actor": "mobile-six-routes",
+      "scene": "prologue_1842",
+      "line": "r1_prologue_1842_pre01_01",
+      "sha256": "7294fc4d22a323fe48162ab27b14e44bd5e6fb41879be8c2e445686d3163b628"
+    },
+    {
+      "file": "mobile-six-choices.png",
+      "actor": "mobile-six-routes",
+      "scene": "route_focus_choice",
+      "line": "r1_route_focus_choice_post10_01",
+      "sha256": "ca5f40c313b1c11b9100d002cfe48d70fa817bd07e7d3a8d74d122d0e7716b4f"
+    },
+    {
+      "file": "mobile-ending-linwan.png",
+      "actor": "mobile-six-routes",
+      "scene": "end_linwan",
+      "line": "r1_end_linwan_post10_02",
+      "sha256": "514f7e7b3dbbb7e1fe5ecfa1184a3d06bb87293d468a5b17737eecd59bec6f1c"
+    },
+    {
+      "file": "mobile-ending-xiaoman.png",
+      "actor": "mobile-six-routes",
+      "scene": "end_xiaoman",
+      "line": "r1_end_xiaoman_post10_02",
+      "sha256": "a9d7adf9ee5512cba3460a6dbf5c55a87ab91641d9ebd6d1f821c4fabbfbafad"
+    },
+    {
+      "file": "mobile-ending-xuqi.png",
+      "actor": "mobile-six-routes",
+      "scene": "end_xuqi",
+      "line": "r1_end_xuqi_post10_02",
+      "sha256": "b05baf8ccb7d1b1cba4789962d0ed752879713cf78d3ef88458ff2aab6797e69"
+    },
+    {
+      "file": "mobile-ending-tinglan.png",
+      "actor": "mobile-six-routes",
+      "scene": "end_tinglan",
+      "line": "r1_end_tinglan_post10_02",
+      "sha256": "5c7e7005753ad51fdf557998226dde7f45e645a873c1d3a51833b9925619aca8"
+    },
+    {
+      "file": "mobile-ending-tangli.png",
+      "actor": "mobile-six-routes",
+      "scene": "end_tangli",
+      "line": "r1_end_tangli_post10_02",
+      "sha256": "14d565c06100c556698914352518a48e3209ac6899def7d5604d7f77755259f9"
+    },
+    {
+      "file": "mobile-ending-nanxing.png",
+      "actor": "mobile-six-routes",
+      "scene": "end_nanxing",
+      "line": "r1_end_nanxing_post10_02",
+      "sha256": "09d7ce22e776bf8ee30833f517489f6ce6a56184e56bcbec206b8f9ecc4d0287"
+    },
+    {
+      "file": "desktop-six-slots.png",
+      "actor": "returning-six-slots",
+      "scene": "prologue_1842",
+      "line": "r1_prologue_1842_pre01_01",
+      "sha256": "cb651453154df26c47e35b1310bbee16b8e971295c8a8df887c2a8de4faf9a56"
+    },
+    {
+      "file": "irreversible-confirmation.png",
+      "actor": "true-route-reader",
+      "scene": "c6_no_save",
+      "line": "r1_c6_no_save_post10_01",
+      "sha256": "c5a8c9aa3750bfea5d1d38ecba09c9930201401ec6d2c004097028c67ce38fdd"
+    },
+    {
+      "file": "october-25-morning.png",
+      "actor": "true-route-reader",
+      "scene": "c7_morning",
+      "line": "r1_c7_morning_pre01_01",
+      "sha256": "54e0dd8d257660baaedea554d03186e879c41227e8bd5f29f82c036883102a3b"
+    },
+    {
+      "file": "true-end-riverside.png",
+      "actor": "true-route-reader",
+      "scene": "c7_linwan",
+      "line": "c7l007",
+      "sha256": "7fd358ed8e08d00377e0c7479a98b270234339174652dfed7f9b49090a9f345b"
+    },
+    {
+      "file": "true-end-complete.png",
+      "actor": "true-route-reader",
+      "scene": "c7_credits",
+      "line": "r1_c7_credits_post10_01",
+      "sha256": "b2513ded99083891de25864bef2669efe37116f3464ed444e23021b1fa0a6357"
+    }
+  ],
+  "errors": []
+}

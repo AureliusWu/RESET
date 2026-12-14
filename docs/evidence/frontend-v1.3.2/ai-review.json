@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "type": "ai-simulated-human",
+  "status": "PASS",
+  "reviewer": "Independent Dot AI observer (not the production subagent)",
+  "reviewedAt": "2026-12-14T06:30:36.784Z",
+  "authorization": {
+    "quote": "发布新版本 更新线上页面",
+    "scope": "v1.3.2 同一候选 Web 包的独立构图、触控、阅读、存档和已授权正式发布；不新增原画审批。"
+  },
+  "realHumanParticipants": "NOT_CLAIMED",
+  "physicalDevices": "NOT_RUN",
+  "artworkAcceptance": "UNCHANGED",
+  "subject": {
+    "version": "reset-v1.3.2",
+    "contentFingerprint": "306a4fa2528ba8",
+    "sourceCommit": "e9a7af79cac19e20abd7999e6cf71414c2ce7e8c",
+    "sourceSha256": {
+      "game/content/chapters/01.json": "caa18f9082ad0c4a455fbea0c1a4fd648e80cc8b87d559724cbf0f81c45c3f76",
+      "game/content/chapters/02.json": "a83f8f71320ccd232ac43a7da8da8e7ebcf6afbd2a1891c9a5da4197ee517ac5",
+      "game/content/chapters/03.json": "a257b406e292a87f759e6e25b84c1ddb4503d206ea680ce6f14b517236a07f54",
+      "game/content/chapters/04.json": "d28ab86c35c0e428547697a195422b55d94284a88411c34e14663ef2712b6840",
+      "game/content/chapters/05.json": "8bc5060e616a33567926e7b2f8abfc605f843c1cd32a9e52c54853bc9e145618",
+      "game/content/chapters/06.json": "98be90ad3c85db4604621aee1b576d1f545a40abdc776708db7a702c8648cb9b",
+      "game/content/chapters/07.json": "1b0dba130bdd7d6d063c64439900eb00bd6c17e20ccab7a2edbb30d7520e0f12",
+      "game/runtime/archive.mjs": "2354436bbaca2c1be2a930932f13a0ceae8fb313e950cbfe24f817768194a7f1",
+      "game/runtime/archive-data.mjs": "8c4310fa80a86e3592eb7836d8cee53a41ae7518ca0e1ea73399650bf4bc1f9f",
+      "game/runtime/combat.mjs": "f59a08101ca4e03f0107294acbb8477358f95b7d11e33070fd22e734373b34a6",
+      "game/runtime/direction.mjs": "080af065ebc9e6886882a8ad04c2ef5216035242953d1fe000713ecc1c0b4486",
+      "game/runtime/experience.mjs": "4b028906edacd57e5f7766ecdec328b6d6b3236f6f842e50fdf045ae9ae854b6",
+      "game/runtime/meta.mjs": "1b6c66d46009a984d70601cf4d985d33d74070a3ceddff6183765dc599265021",
+      "game/runtime/pwa.mjs": "2c17bc8629df78bd2da7bae7938809abc0a268debb0966d9b72f0d4cbc8b33ee",
+      "game/runtime/sfx.mjs": "adee6c3b1e8a9170576416ca78c7d335e486da5a18a894af3449c83c13aa6fab",
+      "game/runtime/ui.mjs": "85802b308711218b785cdd44281f56223e386e96aa6f738fbba09ce6cfa21620",
+      "game/runtime/experience.css": "1b9de03d341e78280ba7d511a9566dbf9ee7af4bbf67b95284b788e2d3ad6379",
+      "game/runtime/direction.css": "63408134c21a27b7e2b101f46096165ea3acfff2378a8b834de294e83b2e4c2e",
+      "scripts/final-review.mjs": "be61ec8958f101888aac663ff6c785b603e2a899825649bc9c3af7d5a3e60867",
+      "scripts/check-final-review.mjs": "f2623e434a448585e08738c20d0975827e3c65754cfdee3841d3a6205296201e",
+      "tests/player-actors-browser.mjs": "9e29a8172943eebfbc86d58989c938aee80f0a1d47fa72caacd5f12df47fc0fc",
+      "tests/route-matrix.mjs": "3a548d4d5bc959f49bda6d8efc0d40443497659a272d48487f58ea7c089f728f",
+      "tests/browser-release.mjs": "77fecdf1fd3adaf2428bd7ee37fc335d5bc3fc0c17671b01b6cc8f0eaf05b16b",
+      "tests/pwa-upgrade-browser.mjs": "43e4c4f715fa96d07f6740ad9595c3095dfa1dbbd2f06d1b557a73b0f5c9f4d0",
+      "tests/combat-player.mjs": "5979a86dd58773fa7b2b9acb659f4994753879ba6ea3162f52d69421f8530f3c",
+      "game/content/runtime.json": "a3f2537f89e30aaeea244602a13135c67ee1f9ba4bb61f6968f5473bd37fbe3c",
+      "scripts/build.mjs": "3099a9db5fa304069c896818cd2e06955b935a6c316e3111bd3eda4fda7fbda0",
+      "scripts/portrait-cues.mjs": "e20e6b02a13276be72ec14af3cb8b24e40b61211730edc0adbd45c62799851cb",
+      "scripts/supporting-runtime.mjs": "af4aeec2a72d6f48804d68761c70be7f8d59a2f35ced14f460f9d7b4c23158aa",
+      "scripts/check-r5-supporting-cast.mjs": "6a812093b308f48f66c54b57f2a674ffe87b27943afaffcf4f3ba5c6d21cdc89",
+      "tests/supporting-portraits-browser.mjs": "c391e4f4abc8dc5df573e6627885eccd08be176db66ec76c38b21dda6bd737a5",
+      "tests/supporting-runtime-browser.mjs": "16c53229c97f4325f310ebbbc0b8e2c44356f994ec14984b46178587873b6fbf",
+      "tests/portrait-runtime.test.mjs": "dc242a2684df7d75d665a67a7579245666c6b4d7ef1d971830e43bacf4bc2603",
+      "tests/player-experience-browser.mjs": "41451e0e3c07add5102623cd135ef73b1bfcaf592ceb8233f25c0505aee0e38f",
+      "tests/linwan-art-browser.mjs": "2cbe5366e995fe2f766b99ef54e87c6b5869e05739997c1c3c1da89f8b2ecc5b",
+      "tests/windows-launch.mjs": "86d7c03c89397df755bdf75b31711f54fb28961fb59a29ece805f399ef59908f",
+      "tests/pages-live.mjs": "272896b7195cc27856a07eb0a68c3d85e859d1fa24711e3b608d74967e5f1996",
+      "tests/toolbar-browser.mjs": "486141d7c002120560101c7faa45fc2e1839655094156486f588a38bf67fe151",
+      "tests/portrait-audit-browser.mjs": "4304c175ba78869de026c4531843bfb441c1b1e108bee02c14818559ac5092b6",
+      "tests/release.test.mjs": "ef5988a556db23efdf13472966aff659eebcdf5ffd5963f0b903c242f192de62",
+      "game/content/manifest.json": "c69bf29d5a5e3b334549a692d5051a75fc13d2d62145ae8f6164071182b6532e",
+      "game/content/zzzz-release-v1.json": "27d596ae3a4cc667fa2f2c9a5b0659e75531cd9e4ddc6a0e087410893cd9c872",
+      "ENGINE.lock.json": "1181c97645cdf09e447ef110e37565df6da54c8294fe4352ee4c1e0e2f0a2fa3",
+      "package.json": "cc8c6918236a6750416b9d060075bb69a637c75adece1847952ff45ca84bb0dd",
+      "package-lock.json": "dd01ff055bf05e936a879ae7a688baef791483cee186468a6d6637fa89d13a1e",
+      "docs/evidence/npc-v1.3.1/presentation-migration.json": "d0188ed5481ade8a5599c95a30a40978eb91ce2c4fed25e241edea09d3ac0216"
+    },
+    "packageSha256": {
+      "project.json": "39237cf97561555d2315cc3c54da1851b469ec71a0df84556238f38f74378cbf",
+      "index.html": "b9da4010f7622e53809f96a6d851de136ea63f4bd752039617b2ec27f3c8e145",
+      "app.mjs": "d37c5444b156088247d65c22de4f833438fb6d3260e959847c780a5bd5ee9043",
+      "archive.mjs": "2354436bbaca2c1be2a930932f13a0ceae8fb313e950cbfe24f817768194a7f1",
+      "archive-data.mjs": "8c4310fa80a86e3592eb7836d8cee53a41ae7518ca0e1ea73399650bf4bc1f9f",
+      "combat.mjs": "f59a08101ca4e03f0107294acbb8477358f95b7d11e33070fd22e734373b34a6",
+      "direction.mjs": "080af065ebc9e6886882a8ad04c2ef5216035242953d1fe000713ecc1c0b4486",
+      "direction-data.mjs": "5d8ad360377b9824ae94b6d1a3ef3cabf31fdcf61021e32ef477142f6b301eb4",
+      "direction.css": "63408134c21a27b7e2b101f46096165ea3acfff2378a8b834de294e83b2e4c2e",
+      "experience.mjs": "4b028906edacd57e5f7766ecdec328b6d6b3236f6f842e50fdf045ae9ae854b6",
+      "experience.css": "1b9de03d341e78280ba7d511a9566dbf9ee7af4bbf67b95284b788e2d3ad6379",
+      "meta.mjs": "1b6c66d46009a984d70601cf4d985d33d74070a3ceddff6183765dc599265021",
+      "pwa.mjs": "2c17bc8629df78bd2da7bae7938809abc0a268debb0966d9b72f0d4cbc8b33ee",
+      "sfx.mjs": "adee6c3b1e8a9170576416ca78c7d335e486da5a18a894af3449c83c13aa6fab",
+      "ui.mjs": "85802b308711218b785cdd44281f56223e386e96aa6f738fbba09ce6cfa21620",
+      "manifest.webmanifest": "fd70a6c8d994061f92777c5bea5ecc630edb068aa7202bd1ad7a73c0fae9c3fc",
+      "sw.js": "6484dbacdc23a84413e27610fcc3b7fdddc4c7dd718cf1c765254d39809b5f02"
+    }
+  },
+  "observations": [
+    "独立实际启动对应指纹 306a4fa2528ba8 的已拆候选 Web 包，以按键从标题走到徐嘉树抱球对白，1366×768、390×844 和 844×390 都进入同一正式台词。",
+    "独立在三种布局快存、实际推进再快读，均回到原台词。窄版打开「更多操作」再用 Escape 退出，返回原按钮焦点；三种布局均无横向溢出和未捕获脚本错误。",
+    "短横屏 c2u002 左边未来消息手机保持整框，下端留在对白上方；右边许栖的脸与双手仍有空间，不需要用放大页面阅读底栏。",
+    "档案地图镜头的纸张留在画面左上，而沈砚秋保持普通人物尺度；北站第七人的远处全身和重复残影则仍可见，这两个异常画面不强制套用普通对白构图。",
+    "六分支竖屏截图可从林晚读到乔南星；不可逆段的继续与返回都可辨认，普通快存快读已退出该段工具条，避免把阅读工具当成旁路。",
+    "核对结尾江面 CG 与雨夜长旁白，前者没有多叠一层站立的普通立绘，后者连续文字可见，存档面板也保留章节、片段预览和三类操作。",
+    "官方旧包与候选的同源升级、回拨各有浏览器记录；独立 AI 封存不等同于实体设备或真人参与，既有美术审批保持原样。"
+  ],
+  "playerActorReportSha256": "4ecbe1283907b94977a1f97f5ffc2ef6d1bfd286d46fcc96443377c158107536",
+  "runtimeReportSha256": "f5cc271b83c548cd9167f84043a62ccb0e0cc1de84d131a2a1bd90e8c3eb3e2f",
+  "screenshots": [
+    {
+      "file": "screenshots/desktop-first-anomaly.png",
+      "source": "player-actors",
+      "sha256": "951675a4be615e6b1f8da1d0b0c3f742b5337b0290213a0eaf5729de2ed526b2",
+      "observation": "桌面雨夜教室画面只留窗、讲台及书桌，旁白下方留有完整阅读区，没有上一个说话者的立绘。"
+    },
+    {
+      "file": "screenshots/desktop-long-dialogue.png",
+      "source": "player-actors",
+      "sha256": "6c11ee9d1f743fd2409cf50f0476a1ce0f49f15518a93e203148d55e1fc93ed2",
+      "observation": "18:49 窗边的人的长旁白自然折为两行，末尾仍可看清，右侧下一句和下方工具没有压到字上。"
+    },
+    {
+      "file": "screenshots/mobile-six-choices.png",
+      "source": "player-actors",
+      "sha256": "ca5f40c313b1c11b9100d002cfe48d70fa817bd07e7d3a8d74d122d0e7716b4f",
+      "observation": "竖屏从林晚至乔南星共有六个独立选项，最下面一项没有被快存、快读或图鉴工具盖住。"
+    },
+    {
+      "file": "screenshots/desktop-six-slots.png",
+      "source": "player-actors",
+      "sha256": "cb651453154df26c47e35b1310bbee16b8e971295c8a8df887c2a8de4faf9a56",
+      "observation": "存档窗注明六个手动槽和独立快存，首四槽在首屏清楚展示缩略语句和覆盖、读取及删除键。"
+    },
+    {
+      "file": "screenshots/irreversible-confirmation.png",
+      "source": "player-actors",
+      "sha256": "c5a8c9aa3750bfea5d1d38ecba09c9930201401ec6d2c004097028c67ce38fdd",
+      "observation": "不保存确认保留了继续和返回两个真实按钮，原快存快读入口已不出现在工具条中。"
+    },
+    {
+      "file": "screenshots/true-end-riverside.png",
+      "source": "player-actors",
+      "sha256": "7fd358ed8e08d00377e0c7479a98b270234339174652dfed7f9b49090a9f345b",
+      "observation": "夕阳江面与林晚挥手位于同一完整 CG，角色只有一层，姓名和简短道别压在画面以外的阅读区。"
+    },
+    {
+      "file": "screenshots/390x844-xujiashu.png",
+      "source": "supporting-runtime",
+      "sha256": "bfcbd5ab0e8cbf11a345311d1c481bad8a262db902268c67f30fbd0218eca37a",
+      "observation": "雨夜开场徐嘉树抱球站在画面中右，脸与球在安全区内，服装下缘自然接到对白框，无悬空鞋底。"
+    },
+    {
+      "file": "screenshots/390x844-chengyan.png",
+      "source": "supporting-runtime",
+      "sha256": "b1e87432822a69393e40aa17429b8b852a8d1aa18d245d3249f831e98251f487",
+      "observation": "同一雨夜教室换到程妍时，人物和手中的黑夹板都清楚，已没有徐嘉树或篮球的残留。"
+    },
+    {
+      "file": "screenshots/390x844-lincheng.png",
+      "source": "supporting-runtime",
+      "sha256": "7f07b78cc7151ba36798ef30e361387153a5f838d4a6ec1fc46c6a85bcc3bc3c",
+      "observation": "18:49 教室内林澄的肩包、正面和普通说话镜位都有保留，短对白与顶部更多工具分区清楚。"
+    },
+    {
+      "file": "screenshots/390x844-xurong.png",
+      "source": "supporting-runtime",
+      "sha256": "724b10490d4a0499354c145dbbd4102c5134f6be66b8fe147c3f81c791966991",
+      "observation": "档案室的许蓉眼镜、抱在胸前的文件和桌面保留，确认不是只有说话名而没有已解码的立绘。"
+    }
+  ],
+  "releaseReadiness": "Requires same-source Build, final Web ZIP and Windows ZIP workflow success; independent browser review does not confer a release."
+}

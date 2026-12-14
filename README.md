@@ -4,13 +4,13 @@
 [![Version](https://img.shields.io/github/v/tag/AureliusWu/RESET?sort=semver&style=flat-square&label=version)](https://github.com/AureliusWu/RESET/tags) [![Build](https://github.com/AureliusWu/RESET/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/AureliusWu/RESET/actions/workflows/build.yml) [![Last commit](https://img.shields.io/github/last-commit/AureliusWu/RESET?style=flat-square)](https://github.com/AureliusWu/RESET/commits/main) [![License](https://img.shields.io/github/license/AureliusWu/RESET?style=flat-square)](LICENSE.md)
 <!-- project-badges:end -->
 
-当前正式版：`1.3.1`，故事版本 `reset-v1.3.1`。Web/PWA + Windows x64。
+当前源码版本：`1.3.2`，运行包版本 `reset-v1.3.2`。Web/PWA + Windows x64；实际发行与线上版本以已公开的稳定 Release 为准。
 
 > 有些选择可以重来，有些人却只能遇见一次。
 
 发生在架空城市“梧城”的现代校园视觉小说，围绕读档、记忆残响、都市灵异、恋爱、多周目与“无法重来的选择”展开；关键节点包含少量可操作的 2D 实时战斗。
 
-[v1.3.1 Release](https://github.com/AureliusWu/RESET/releases/tag/v1.3.1) · Web/PWA 以正式 Release 产物部署
+[稳定 Release](https://github.com/AureliusWu/RESET/releases/latest) · [在线试玩](https://aureliuswu.github.io/RESET/) · Web/PWA 仅使用已验证原始发行包
 
 ## 当前内容
 
@@ -41,6 +41,8 @@ npm run test:browser
 npm run test:players
 ```
 
+v1.3.2 保留 v1.3.1 存档身份，支持同源升级及回拨，备份无需原地改写。旧版升级／回拨浏览器测试须提供已核验 SHA-256 的旧 ZIP（`RESET_PREVIOUS_WEB_ZIP`）及其拆包目录（`RESET_PREVIOUS_DIST`）。
+
 完整候选验证见 [Build 回留](.github/workflows/build.yml)。
 
 ## AI / 维护者入口
@@ -52,7 +54,7 @@ npm run test:players
 - 角色视觉验收事实源：`game/assets/4k/visual-acceptance.json`。
 - 引擎锁定：`ENGINE.lock.json` 与上方精确提交。
 - 跨仓制作：`docs/production/VN-WORKFLOW-R1.md`、`.vn/workflow.json`。
-- [版本变更](CHANGELOG.md)、`CHANGELOG_v1.3.1.md` 和 `docs/NPC_RUNTIME_HOTFIX_v1.3.1.md` 收录当前发行、热修和验收记录。
+- [版本变更](CHANGELOG.md)、[v1.3.2 说明](CHANGELOG_v1.3.2.md)、[立绘巡检](docs/production/PORTRAIT-FRAMING-AUDIT-2026-12-14.md)和[独立验收封存说明](docs/evidence/frontend-v1.3.2/README.md)。
 
 严格保持 `TECH_READY != ART_READY`：构建、尺寸、哈希或截图通过不能单独授予视觉验收 PASS。不要移动历史稳定 tag / Release，不要替换已授权角色美术，也不要把浏览器模拟写成实体设备实测。
 

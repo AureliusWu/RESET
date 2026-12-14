@@ -1,0 +1,1795 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "version": "reset-v1.3.2",
+  "projectSha256": "39237cf97561555d2315cc3c54da1851b469ec71a0df84556238f38f74378cbf",
+  "supportingCharacters": 12,
+  "approved": 12,
+  "speakerMapped": 12,
+  "runtimeVisible": 12,
+  "domVisible": 12,
+  "runtimeVisitedLines": 2082,
+  "records": [
+    {
+      "id": "xujiashu",
+      "name": "徐嘉树",
+      "viewport": "1280x900",
+      "sceneId": "prologue_1842",
+      "lineId": "r1_prologue_1842_pre03_01",
+      "runtimePortrait": "xujiashu/neutral",
+      "asset": "xujiashu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "chengyan",
+      "name": "程妍",
+      "viewport": "1280x900",
+      "sceneId": "prologue_1842",
+      "lineId": "r1_prologue_1842_pre04_01",
+      "runtimePortrait": "chengyan/neutral",
+      "asset": "chengyan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "gumingyuan",
+      "name": "顾明远",
+      "viewport": "1280x900",
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_key01_01",
+      "runtimePortrait": "gumingyuan/neutral",
+      "asset": "gumingyuan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "chenlan",
+      "name": "陈岚",
+      "viewport": "1280x900",
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre03_01",
+      "runtimePortrait": "chenlan/neutral",
+      "asset": "chenlan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "xurong",
+      "name": "许蓉",
+      "viewport": "1280x900",
+      "sceneId": "archive_room",
+      "lineId": "r1_archive_room_pre03_01",
+      "runtimePortrait": "xurong/neutral",
+      "asset": "xurong/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "luoxiumei",
+      "name": "罗秀梅",
+      "viewport": "1280x900",
+      "sceneId": "cafeteria_path",
+      "lineId": "r1_cafeteria_path_pre03_01",
+      "runtimePortrait": "luoxiumei/neutral",
+      "asset": "luoxiumei/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "suyao",
+      "name": "苏遥",
+      "viewport": "1280x900",
+      "sceneId": "xiaoman_rain",
+      "lineId": "r1_xiaoman_rain_pre03_01",
+      "runtimePortrait": "suyao/neutral",
+      "asset": "suyao/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "hechuan",
+      "name": "何川",
+      "viewport": "1280x900",
+      "sceneId": "riverside_wrong_turn",
+      "lineId": "r1_riverside_wrong_turn_pre03_01",
+      "runtimePortrait": "hechuan/neutral",
+      "asset": "hechuan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "jiyao",
+      "name": "纪尧",
+      "viewport": "1280x900",
+      "sceneId": "future_message",
+      "lineId": "r1_future_message_pre03_01",
+      "runtimePortrait": "jiyao/neutral",
+      "asset": "jiyao/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "lincheng",
+      "name": "林澄",
+      "viewport": "1280x900",
+      "sceneId": "linwan_shadow",
+      "lineId": "r1_linwan_shadow_pre03_01",
+      "runtimePortrait": "lincheng/neutral",
+      "asset": "lincheng/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "shenyanqiu",
+      "name": "沈砚秋",
+      "viewport": "1280x900",
+      "sceneId": "archive_room",
+      "lineId": "r1_archive_room_pre04_01",
+      "runtimePortrait": "shenyanqiu/neutral",
+      "asset": "shenyanqiu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "liangcheng",
+      "name": "梁成",
+      "viewport": "1280x900",
+      "sceneId": "station_fourth",
+      "lineId": "r1_station_fourth_pre03_01",
+      "runtimePortrait": "liangcheng/neutral",
+      "asset": "liangcheng/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "xujiashu",
+      "name": "徐嘉树",
+      "viewport": "390x844",
+      "sceneId": "prologue_1842",
+      "lineId": "r1_prologue_1842_pre03_01",
+      "runtimePortrait": "xujiashu/neutral",
+      "asset": "xujiashu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "chengyan",
+      "name": "程妍",
+      "viewport": "390x844",
+      "sceneId": "prologue_1842",
+      "lineId": "r1_prologue_1842_pre04_01",
+      "runtimePortrait": "chengyan/neutral",
+      "asset": "chengyan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "gumingyuan",
+      "name": "顾明远",
+      "viewport": "390x844",
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_key01_01",
+      "runtimePortrait": "gumingyuan/neutral",
+      "asset": "gumingyuan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "chenlan",
+      "name": "陈岚",
+      "viewport": "390x844",
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre03_01",
+      "runtimePortrait": "chenlan/neutral",
+      "asset": "chenlan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "xurong",
+      "name": "许蓉",
+      "viewport": "390x844",
+      "sceneId": "archive_room",
+      "lineId": "r1_archive_room_pre03_01",
+      "runtimePortrait": "xurong/neutral",
+      "asset": "xurong/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "luoxiumei",
+      "name": "罗秀梅",
+      "viewport": "390x844",
+      "sceneId": "cafeteria_path",
+      "lineId": "r1_cafeteria_path_pre03_01",
+      "runtimePortrait": "luoxiumei/neutral",
+      "asset": "luoxiumei/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "suyao",
+      "name": "苏遥",
+      "viewport": "390x844",
+      "sceneId": "xiaoman_rain",
+      "lineId": "r1_xiaoman_rain_pre03_01",
+      "runtimePortrait": "suyao/neutral",
+      "asset": "suyao/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "hechuan",
+      "name": "何川",
+      "viewport": "390x844",
+      "sceneId": "riverside_wrong_turn",
+      "lineId": "r1_riverside_wrong_turn_pre03_01",
+      "runtimePortrait": "hechuan/neutral",
+      "asset": "hechuan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "jiyao",
+      "name": "纪尧",
+      "viewport": "390x844",
+      "sceneId": "future_message",
+      "lineId": "r1_future_message_pre03_01",
+      "runtimePortrait": "jiyao/neutral",
+      "asset": "jiyao/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "lincheng",
+      "name": "林澄",
+      "viewport": "390x844",
+      "sceneId": "linwan_shadow",
+      "lineId": "r1_linwan_shadow_pre03_01",
+      "runtimePortrait": "lincheng/neutral",
+      "asset": "lincheng/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "shenyanqiu",
+      "name": "沈砚秋",
+      "viewport": "390x844",
+      "sceneId": "archive_room",
+      "lineId": "r1_archive_room_pre04_01",
+      "runtimePortrait": "shenyanqiu/neutral",
+      "asset": "shenyanqiu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "liangcheng",
+      "name": "梁成",
+      "viewport": "390x844",
+      "sceneId": "station_fourth",
+      "lineId": "r1_station_fourth_pre03_01",
+      "runtimePortrait": "liangcheng/neutral",
+      "asset": "liangcheng/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "xujiashu",
+      "name": "徐嘉树",
+      "viewport": "844x390",
+      "sceneId": "prologue_1842",
+      "lineId": "r1_prologue_1842_pre03_01",
+      "runtimePortrait": "xujiashu/neutral",
+      "asset": "xujiashu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "chengyan",
+      "name": "程妍",
+      "viewport": "844x390",
+      "sceneId": "prologue_1842",
+      "lineId": "r1_prologue_1842_pre04_01",
+      "runtimePortrait": "chengyan/neutral",
+      "asset": "chengyan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "gumingyuan",
+      "name": "顾明远",
+      "viewport": "844x390",
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_key01_01",
+      "runtimePortrait": "gumingyuan/neutral",
+      "asset": "gumingyuan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "chenlan",
+      "name": "陈岚",
+      "viewport": "844x390",
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre03_01",
+      "runtimePortrait": "chenlan/neutral",
+      "asset": "chenlan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "xurong",
+      "name": "许蓉",
+      "viewport": "844x390",
+      "sceneId": "archive_room",
+      "lineId": "r1_archive_room_pre03_01",
+      "runtimePortrait": "xurong/neutral",
+      "asset": "xurong/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "luoxiumei",
+      "name": "罗秀梅",
+      "viewport": "844x390",
+      "sceneId": "cafeteria_path",
+      "lineId": "r1_cafeteria_path_pre03_01",
+      "runtimePortrait": "luoxiumei/neutral",
+      "asset": "luoxiumei/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "suyao",
+      "name": "苏遥",
+      "viewport": "844x390",
+      "sceneId": "xiaoman_rain",
+      "lineId": "r1_xiaoman_rain_pre03_01",
+      "runtimePortrait": "suyao/neutral",
+      "asset": "suyao/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "hechuan",
+      "name": "何川",
+      "viewport": "844x390",
+      "sceneId": "riverside_wrong_turn",
+      "lineId": "r1_riverside_wrong_turn_pre03_01",
+      "runtimePortrait": "hechuan/neutral",
+      "asset": "hechuan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "jiyao",
+      "name": "纪尧",
+      "viewport": "844x390",
+      "sceneId": "future_message",
+      "lineId": "r1_future_message_pre03_01",
+      "runtimePortrait": "jiyao/neutral",
+      "asset": "jiyao/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "lincheng",
+      "name": "林澄",
+      "viewport": "844x390",
+      "sceneId": "linwan_shadow",
+      "lineId": "r1_linwan_shadow_pre03_01",
+      "runtimePortrait": "lincheng/neutral",
+      "asset": "lincheng/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "shenyanqiu",
+      "name": "沈砚秋",
+      "viewport": "844x390",
+      "sceneId": "archive_room",
+      "lineId": "r1_archive_room_pre04_01",
+      "runtimePortrait": "shenyanqiu/neutral",
+      "asset": "shenyanqiu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "liangcheng",
+      "name": "梁成",
+      "viewport": "844x390",
+      "sceneId": "station_fourth",
+      "lineId": "r1_station_fourth_pre03_01",
+      "runtimePortrait": "liangcheng/neutral",
+      "asset": "liangcheng/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "xujiashu",
+      "name": "徐嘉树",
+      "viewport": "3840x2160",
+      "sceneId": "prologue_1842",
+      "lineId": "r1_prologue_1842_pre03_01",
+      "runtimePortrait": "xujiashu/neutral",
+      "asset": "xujiashu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "chengyan",
+      "name": "程妍",
+      "viewport": "3840x2160",
+      "sceneId": "prologue_1842",
+      "lineId": "r1_prologue_1842_pre04_01",
+      "runtimePortrait": "chengyan/neutral",
+      "asset": "chengyan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "gumingyuan",
+      "name": "顾明远",
+      "viewport": "3840x2160",
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_key01_01",
+      "runtimePortrait": "gumingyuan/neutral",
+      "asset": "gumingyuan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "chenlan",
+      "name": "陈岚",
+      "viewport": "3840x2160",
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre03_01",
+      "runtimePortrait": "chenlan/neutral",
+      "asset": "chenlan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "xurong",
+      "name": "许蓉",
+      "viewport": "3840x2160",
+      "sceneId": "archive_room",
+      "lineId": "r1_archive_room_pre03_01",
+      "runtimePortrait": "xurong/neutral",
+      "asset": "xurong/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "luoxiumei",
+      "name": "罗秀梅",
+      "viewport": "3840x2160",
+      "sceneId": "cafeteria_path",
+      "lineId": "r1_cafeteria_path_pre03_01",
+      "runtimePortrait": "luoxiumei/neutral",
+      "asset": "luoxiumei/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "suyao",
+      "name": "苏遥",
+      "viewport": "3840x2160",
+      "sceneId": "xiaoman_rain",
+      "lineId": "r1_xiaoman_rain_pre03_01",
+      "runtimePortrait": "suyao/neutral",
+      "asset": "suyao/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "hechuan",
+      "name": "何川",
+      "viewport": "3840x2160",
+      "sceneId": "riverside_wrong_turn",
+      "lineId": "r1_riverside_wrong_turn_pre03_01",
+      "runtimePortrait": "hechuan/neutral",
+      "asset": "hechuan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "jiyao",
+      "name": "纪尧",
+      "viewport": "3840x2160",
+      "sceneId": "future_message",
+      "lineId": "r1_future_message_pre03_01",
+      "runtimePortrait": "jiyao/neutral",
+      "asset": "jiyao/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "lincheng",
+      "name": "林澄",
+      "viewport": "3840x2160",
+      "sceneId": "linwan_shadow",
+      "lineId": "r1_linwan_shadow_pre03_01",
+      "runtimePortrait": "lincheng/neutral",
+      "asset": "lincheng/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "shenyanqiu",
+      "name": "沈砚秋",
+      "viewport": "3840x2160",
+      "sceneId": "archive_room",
+      "lineId": "r1_archive_room_pre04_01",
+      "runtimePortrait": "shenyanqiu/neutral",
+      "asset": "shenyanqiu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "id": "liangcheng",
+      "name": "梁成",
+      "viewport": "3840x2160",
+      "sceneId": "station_fourth",
+      "lineId": "r1_station_fourth_pre03_01",
+      "runtimePortrait": "liangcheng/neutral",
+      "asset": "liangcheng/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    }
+  ],
+  "sequences": [
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_pre01_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_pre02_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_pre03_01",
+      "speaker": "徐嘉树",
+      "runtimePortrait": "xujiashu/neutral",
+      "asset": "xujiashu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_pre04_01",
+      "speaker": "程妍",
+      "runtimePortrait": "chengyan/neutral",
+      "asset": "chengyan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_pre05_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_key01_01",
+      "speaker": "顾明远",
+      "runtimePortrait": "gumingyuan/neutral",
+      "asset": "gumingyuan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_key02_01",
+      "speaker": "徐嘉树",
+      "runtimePortrait": "xujiashu/neutral",
+      "asset": "xujiashu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_key03_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_key04_01",
+      "speaker": "徐嘉树",
+      "runtimePortrait": "xujiashu/neutral",
+      "asset": "xujiashu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_pre05_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_pre06_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_pre06_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_pre07_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "m001",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "m002",
+      "speaker": "周小满",
+      "runtimePortrait": "xiaoman/worried",
+      "asset": "xiaoman/worried",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "m003",
+      "speaker": "林晚",
+      "runtimePortrait": "linwan/worried",
+      "asset": "linwan/worried",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "m004",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "m005",
+      "speaker": "林晚",
+      "runtimePortrait": "linwan/surprised",
+      "asset": "linwan/surprised",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post01_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post02_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post02_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post03_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post03_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post04_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post05_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post06_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post07_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post07_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post08_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post09_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "morning_after",
+      "lineId": "r1_morning_after_post10_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre01_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre02_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre03_01",
+      "speaker": "陈岚",
+      "runtimePortrait": "chenlan/neutral",
+      "asset": "chenlan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre04_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre05_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_key01_01",
+      "speaker": "陈岚",
+      "runtimePortrait": "chenlan/neutral",
+      "asset": "chenlan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_key02_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_key03_01",
+      "speaker": "陈岚",
+      "runtimePortrait": "chenlan/neutral",
+      "asset": "chenlan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_key04_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre05_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre06_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_pre07_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "c5g001",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "c5g002",
+      "speaker": "系统",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "c5g003",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "c5g004",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post01_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post02_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post02_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post03_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post04_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post05_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post06_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post07_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post07_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post08_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post09_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "chapter5_gate",
+      "lineId": "r1_chapter5_gate_post10_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_pre01_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_pre01_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_pre02_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_pre03_01",
+      "speaker": "陈岚",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_pre04_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_pre05_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_pre05_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_pre06_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_pre07_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "c7m001",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "c7m002",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "c7m003",
+      "speaker": "周小满",
+      "runtimePortrait": "xiaoman/smile",
+      "asset": "xiaoman/smile",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "c7m004",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "c7m005",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post01_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post02_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post02_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post03_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post04_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post05_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post06_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post07_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post07_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post08_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post09_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_morning",
+      "lineId": "r1_c7_morning_post10_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_pre01_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_pre02_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": null,
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_pre03_01",
+      "speaker": "徐嘉树",
+      "runtimePortrait": "xujiashu/neutral",
+      "asset": "xujiashu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_pre04_01",
+      "speaker": "程妍",
+      "runtimePortrait": "chengyan/neutral",
+      "asset": "chengyan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_pre05_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_key01_01",
+      "speaker": "顾明远",
+      "runtimePortrait": "gumingyuan/neutral",
+      "asset": "gumingyuan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_key02_01",
+      "speaker": "徐嘉树",
+      "runtimePortrait": "xujiashu/neutral",
+      "asset": "xujiashu/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_key03_01",
+      "speaker": "周小满",
+      "runtimePortrait": "xiaoman/neutral",
+      "asset": "xiaoman/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_pre05_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_pre06_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_pre07_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "c7a001",
+      "speaker": "沈听澜",
+      "runtimePortrait": "tinglan/neutral",
+      "asset": "tinglan/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "c7a002",
+      "speaker": "唐梨",
+      "runtimePortrait": "tangli/smile",
+      "asset": "tangli/smile",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "c7a003",
+      "speaker": "乔南星",
+      "runtimePortrait": "nanxing/neutral",
+      "asset": "nanxing/neutral",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "c7a004",
+      "speaker": "许栖",
+      "runtimePortrait": "xuqi/smile",
+      "asset": "xuqi/smile",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "c7a005",
+      "speaker": "周小满",
+      "runtimePortrait": "xiaoman/smile",
+      "asset": "xiaoman/smile",
+      "hidden": false,
+      "naturalWidth": 1080,
+      "naturalHeight": 1920
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post01_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post02_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post02_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post03_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post04_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post05_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post06_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post07_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post07_02",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post08_01",
+      "speaker": "陈渡",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post09_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    },
+    {
+      "sceneId": "c7_after",
+      "lineId": "r1_c7_after_post10_01",
+      "speaker": "旁白",
+      "runtimePortrait": null,
+      "asset": "",
+      "hidden": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "390x844-xujiashu.png",
+      "sha256": "bfcbd5ab0e8cbf11a345311d1c481bad8a262db902268c67f30fbd0218eca37a"
+    },
+    {
+      "file": "390x844-chengyan.png",
+      "sha256": "b1e87432822a69393e40aa17429b8b852a8d1aa18d245d3249f831e98251f487"
+    },
+    {
+      "file": "390x844-gumingyuan.png",
+      "sha256": "9877c589021efdefd31958a57499decf6a882945f47c0e9a178925638e5e4bcf"
+    },
+    {
+      "file": "390x844-chenlan.png",
+      "sha256": "c7d3fbf1beedb916c62985f11b821d45f1c8381d3a21083c511a3c3323315bc7"
+    },
+    {
+      "file": "390x844-xurong.png",
+      "sha256": "724b10490d4a0499354c145dbbd4102c5134f6be66b8fe147c3f81c791966991"
+    },
+    {
+      "file": "390x844-luoxiumei.png",
+      "sha256": "b20c4877b21eb859bcf47be16c7a02ebee48b797a3f3c4d41d25c5ffe2f2bfe6"
+    },
+    {
+      "file": "390x844-suyao.png",
+      "sha256": "22cb378daad585782db5077324e3eb1578a3afde525b519e418ea2a222781792"
+    },
+    {
+      "file": "390x844-hechuan.png",
+      "sha256": "7e73082ecd420103bd1910704776cac1c40e25c5b917267ff91ee67b6db96e01"
+    },
+    {
+      "file": "390x844-jiyao.png",
+      "sha256": "11fb7a36a255041c5e24f7f21e716aac099e6cc70b2a415ff878dcf52cb2d3cf"
+    },
+    {
+      "file": "390x844-lincheng.png",
+      "sha256": "7f07b78cc7151ba36798ef30e361387153a5f838d4a6ec1fc46c6a85bcc3bc3c"
+    },
+    {
+      "file": "390x844-shenyanqiu.png",
+      "sha256": "0259bccd78270df1e43eda39731572efb8188ddd4ab73412b67a392dc3671b70"
+    },
+    {
+      "file": "390x844-liangcheng.png",
+      "sha256": "7ce8424ba772090995d90bd43ac30cab26f17be008a0c2e874045efaa027266a"
+    },
+    {
+      "file": "chapter5_gate-r1_chapter5_gate_key01_01.png",
+      "sha256": "6465033d8b6de7c3b2694586945b8c2f94504748731d143ef6caa63a1158a743"
+    },
+    {
+      "file": "c7_morning-c7m003.png",
+      "sha256": "4a855d0885e1fa55191a5c8d2245687be2898c0f9fd114a189f9b24a1e877203"
+    },
+    {
+      "file": "c7_after-r1_c7_after_pre03_01.png",
+      "sha256": "1883c2bc978c1c63e0630c333a47dc44a04479e014ece986d949c6d01d63f75e"
+    },
+    {
+      "file": "c7_after-r1_c7_after_pre04_01.png",
+      "sha256": "ec40671478e81b79de022d4f3a038c127819ebfe4727d75f9b5a71234b922c0d"
+    },
+    {
+      "file": "c7_after-r1_c7_after_key01_01.png",
+      "sha256": "b4c801df7436c4c9f9b21476e8b19877556ce098169f32e53a46ced4d76c09c2"
+    }
+  ],
+  "productionProjectOverride": false,
+  "evidenceMethod": "Canonical entry/choice traversal produces replay saves; the shipped player imports them through Settings. Runtime frames and real DOM must agree. Sequential playback uses visible Next controls.",
+  "physicalDevice": false
+}

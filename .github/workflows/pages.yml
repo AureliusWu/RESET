@@ -2,6 +2,11 @@ name: Deploy 回留 Web
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional existing public stable release tag for rollback (blank = latest)'
+        required: false
+        type: string
   release:
     types: [published]
   workflow_run:
@@ -45,10 +50,14 @@ jobs:
           script: |
             const fs = require('node:fs');
             const crypto = require('node:crypto');
-            const tag = context.payload.release?.tag_name || (await github.rest.repos.getLatestRelease({owner:context.repo.owner,repo:context.repo.repo})).data.tag_name;
+            const requested = context.eventName === 'workflow_dispatch' ? context.payload.inputs?.release_tag?.trim() : '';
+            const publishedBy = context.eventName === 'workflow_run' ? context.payload.workflow_run?.head_commit?.message : '';
+            const workflowTag = /^release: publish (v\d+\.\d+\.\d+)(?:[\s]|$)/.exec(publishedBy || '')?.[1];
+            const tag = requested || context.payload.release?.tag_name || workflowTag ||
+              (await github.rest.repos.getLatestRelease({owner:context.repo.owner,repo:context.repo.repo})).data.tag_name;
             if (!/^v\d+\.\d+\.\d+$/.test(tag)) throw new Error('A stable release tag is required');
             const {data: release} = await github.rest.repos.getReleaseByTag({owner:context.repo.owner,repo:context.repo.repo,tag});
-            if (release.draft || release.prerelease) throw new Error('Release must be public and stable');
+            if (release.tag_name !== tag || release.draft || release.prerelease || !release.published_at) throw new Error('Release must be public and stable, with the exact requested tag');
             const name = `RESET-huiliu-${tag}-web.zip`;
             const asset = release.assets.find(a=>a.name===name);
             const sums = release.assets.find(a=>a.name==='SHA256SUMS.txt');
